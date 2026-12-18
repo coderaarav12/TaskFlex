@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 660" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#070b15" stop-opacity="0"/><stop offset="1" stop-color="#174366"/></linearGradient>
+ <linearGradient id="back" x2="0.1" y2="1"><stop stop-color="#92eaff"/><stop offset=".18" stop-color="#3289b7"/><stop offset=".48" stop-color="#142f6c"/><stop offset="1" stop-color="#090e25"/></linearGradient>
+ <linearGradient id="crest" x1="0" y1=".2" x2=".95" y2=".7"><stop stop-color="#70b8f7"/><stop offset=".24" stop-color="#5266dd"/><stop offset=".56" stop-color="#252d81"/><stop offset=".85" stop-color="#0d2048"/><stop offset="1" stop-color="#080e26"/></linearGradient>
+ <linearGradient id="fold" x1=".14" y1=".2" x2=".38" y2=".65"><stop stop-color="#121e49"/><stop offset=".45" stop-color="#152775"/><stop offset=".84" stop-color="#314aca"/><stop offset="1" stop-color="#6086f4"/></linearGradient>
+ <linearGradient id="edge" x1=".15" y1=".6" x2=".95" y2=".45"><stop stop-color="#0c1841"/><stop offset=".29" stop-color="#233b92"/><stop offset=".64" stop-color="#3569df"/><stop offset=".85" stop-color="#51a8eb"/><stop offset="1" stop-color="#99f4df"/></linearGradient>
+ <linearGradient id="bottom" x1=".6" y1="0" x2=".69" y2=".9"><stop stop-color="#68beee"/><stop offset=".13" stop-color="#284a9b"/><stop offset=".43" stop-color="#101d4c"/><stop offset="1" stop-color="#060f20"/></linearGradient>
+ <linearGradient id="shine"><stop stop-color="#9bb2fb" stop-opacity=".1"/><stop offset=".36" stop-color="#99d5ff"/><stop offset=".72" stop-color="#c2fffb"/><stop offset="1" stop-color="#eafffa" stop-opacity=".1"/></linearGradient>
+ <radialGradient id="a"><stop stop-color="#4468dc" stop-opacity=".75"/><stop offset="1" stop-color="#233d9a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="b"><stop stop-color="#2aacae" stop-opacity=".7"/><stop offset="1" stop-color="#0f4774" stop-opacity="0"/></radialGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="1600" height="660" fill="url(#haze)"/>
+<ellipse cx="140" cy="416" rx="724" ry="412" fill="url(#a)"/>
+<ellipse cx="1590" cy="392" rx="598" ry="398" fill="url(#b)"/>
+<path d="M0 477C354 160 614 619 990 340S1453 28 1660 253V680H0Z" fill="url(#back)"/>
+<path d="M0 477C354 160 614 619 990 340S1453 28 1660 253" fill="none" stroke="url(#shine)" stroke-width="1.4"/>
+<path d="M-30 313C237 25 519 260 806 425S1375 665 1632 432L1640 700H-30Z" fill="url(#crest)"/>
+<path d="M-30 313C237 25 519 260 806 425S1375 665 1632 432" fill="none" stroke="url(#shine)" stroke-width="1.2"/>
+<path d="M-20 533C305 573 297 68 685 353C461 195 422 650 991 678H-20Z" fill="url(#fold)"/>
+<path d="M-20 533C305 573 297 68 685 353" stroke="url(#shine)" fill="none" stroke-width="1.6"/>
+<path d="M-50 450C434 97 505 880 992 444C1232 228 1368 56 1650 289V664H-50Z" fill="url(#edge)"/>
+<path d="M-50 450C434 97 505 880 992 444C1232 228 1368 56 1650 289" fill="none" stroke="url(#shine)" stroke-width="1.4"/>
+<path d="M109 703C441 282 784 651 1111 407C1361 221 1455 177 1619 280V685Z" fill="url(#bottom)" opacity=".93"/>
+<path d="M109 703C441 282 784 651 1111 407C1361 221 1455 177 1619 280" fill="none" stroke="url(#shine)" stroke-width="1.2"/>
+<rect width="100%" height="100%" opacity=".048" filter="url(#grain)" style="mix-blend-mode:screen"/>
+</svg>
