@@ -58,6 +58,10 @@ Open **About TaskFlex** to check for updates. When automatic checks are enabled,
 
 Settings are saved locally. Account and widget integrations depend on the providers you choose. Online widgets contact their providers, and update checks contact GitHub. Disconnect private accounts before sharing your Windows profile. Keep account emails, tokens, personal files and unredacted screenshots out of public issues.
 
+## Contributors
+
+TaskFlex contributors develop and maintain the project. Codex contributed development and testing assistance.
+
 ## License
 
 Copyright © 2026 TaskFlex contributors. All rights reserved.
