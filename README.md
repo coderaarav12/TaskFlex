@@ -4,9 +4,11 @@
 
 <p align="center">A customizable taskbar for Windows 11 that puts your apps, live widgets and quick controls in one place.</p>
 
-<p align="center"><a href="https://github.com/coderaarav12/TaskFlex/releases/latest">Download for Windows</a> · <a href="https://coderaarav12.github.io/TaskFlex/">Visit the website</a> · <a href="#getting-started">Getting started</a> · <a href="#license">License</a></p>
+<p align="center"><a href="https://taskflex.pages.dev/">TaskFlex website</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/latest">Download for Windows</a> · <a href="https://coderaarav12.github.io/TaskFlex/">GitHub Pages mirror</a> · <a href="#getting-started">Getting started</a> · <a href="#license">License</a></p>
 
-![Floating TaskFlex taskbar with app shortcuts, sample account meters and live widgets](images/taskbar.png)
+[![Try the TaskFlex desktop preview with weather, music and system widgets](images/preview.jpg)](https://taskflex.pages.dev/)
+
+[Try the interactive preview](https://taskflex.pages.dev/) to switch between Dock, Split and Tiles. Select a pinned app to move it left or right. The preview uses sample data and leaves your Windows settings untouched.
 
 ## What you can do
 
@@ -19,7 +21,9 @@
 
 ## Screenshots
 
-These captures use a demonstration layout. The accounts and media are examples.
+[Browse the screenshot gallery](https://taskflex.pages.dev/#screenshots) or open an image below. These captures use a demonstration layout. The accounts and media are examples.
+
+![Floating TaskFlex taskbar with app shortcuts, sample account meters and live widgets](images/taskbar.png)
 
 | Appearance | Widget library |
 | --- | --- |
@@ -63,3 +67,5 @@ Settings are saved locally. Account and widget integrations depend on the provid
 Copyright © 2026 TaskFlex contributors. All rights reserved.
 
 TaskFlex is proprietary software licensed for personal, noncommercial use. See the [license terms](LICENSE.txt) for limits on copying, modification and redistribution. Separate terms apply to [third-party components](THIRD-PARTY-NOTICES.txt) and the [bundled Python runtime and dependencies](RUNTIME-LICENSES.txt). Product names and trademarks belong to their respective owners.
+
+The website uses [Inter](fonts/inter-license.txt), [Instrument Serif](fonts/instrument-serif-license.txt) and [Caveat](fonts/caveat-license.txt) under the SIL Open Font License.
