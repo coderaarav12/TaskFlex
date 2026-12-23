@@ -20,6 +20,8 @@
 
 :root {
   --ink: #0b1832;
+  --ease: cubic-bezier(.22,.8,.24,1);
+  --glide: 520ms cubic-bezier(.23,.74,.19,1);
   --blue: #2358df;
   --muted: #46546b;
   --line: #dce3ef;
@@ -64,6 +66,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: man
 .landscape {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: flex;
   flex-direction: column;
   min-height: clamp(740px, 100svh, 1080px);
@@ -184,24 +187,47 @@ h1 em { white-space: nowrap; margin-left: .065em; }
   letter-spacing: -.02em;
   line-height: 1.45;
   white-space: nowrap;
-  transition: background-color .15s;
+  transition: background-color .21s, height var(--glide);
 }
-[data-layout="dock"] .bar, [data-layout="split"] .zone, [data-layout="tiles"] .bar button {
-  backdrop-filter: blur(24px) saturate(125%);
+/* The glass changes shape independently of the icons and their hit targets. */
+.bar, .zone, .bar button { position: relative; isolation: isolate; }
+.bar, .zone { transition: padding var(--glide), gap var(--glide); }
+.bar::after, .zone::after, .bar button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: var(--glass);
   box-shadow: var(--shadow);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.965, .84);
+  transition: transform var(--glide), opacity 320ms ease 60ms;
+}
+.bar::after, .zone::after { backdrop-filter: blur(16px) saturate(120%); }
+.bar button::after { transform: translateY(3px) scale(.84); }
+[data-layout="dock"] .bar::after,
+[data-layout="split"] .zone::after,
+[data-layout="tiles"] .bar button::after {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--glide), opacity 310ms ease;
 }
 [data-layout="split"] .bar, [data-layout="tiles"] .bar { padding: 0; }
+[data-layout="split"] .bar { gap: clamp(14px, 1.6vw, 26px); }
 [data-layout="tiles"] .zone { gap: 6px; padding: 0; }
 [data-layout="tiles"] .apps button { height: 46px; }
-[data-layout]:not([data-layout="tiles"]) .zone:not(.apps) button + button::before {
+.zone:not(.apps) button + button::before {
   content: "";
   position: absolute;
   height: 26px;
   width: 1px;
   left: -2px;
   background: #ffffff30;
+  transition: opacity .26s, transform .36s var(--ease);
 }
+[data-layout="tiles"] .zone:not(.apps) button::before { opacity: 0; transform: scaleY(.3); }
 .bar button:hover, .bar button[aria-expanded="true"] { background-color: #ffffff21; }
 [data-layout="tiles"] .bar button:is(:hover,[aria-expanded="true"]) { background-color: #7187ab; }
 .bar small { display: block; color: #dce2ef; font-size: .73rem; font-weight: 420; }
@@ -212,19 +238,23 @@ h1 em { white-space: nowrap; margin-left: .065em; }
 .apps button { width: clamp(38px, 3.32vw, 48px); height: 49px; padding: 0; }
 .app-icon {
   display: block;
-  width: 34px;
-  height: 34px;
-  background: url("images/taskbar.png") calc((17 - var(--x)) * 1px) -24px / 1898px 83px no-repeat;
-  border-radius: 8px;
-  transition: transform .18s ease;
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+  transform-origin: 50% 75%;
+  transition: transform 330ms var(--ease);
 }
-.apps button:hover .app-icon, .apps button:focus-visible .app-icon { transform: translateY(-6px) scale(1.13); }
+.apps button:hover .app-icon, .apps button:focus-visible .app-icon { transform: translateY(-5px) scale(1.15); }
 .bar .cpu { gap: 9px; font-size: .72rem; }
 .cpu small { font-size: .86rem; color: white; font-weight: 600; }
 .cpu svg { width: 60px; }
 .tray .icon { width: 19px; height: 19px; }
 .bar .clock { flex-direction: column; align-items: end; gap: 0; font-variant-numeric: tabular-nums; }
 .layouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  isolation: isolate;
   width: fit-content;
   margin: clamp(21px,3.3svh,36px) auto 0;
   gap: 2px;
@@ -234,7 +264,24 @@ h1 em { white-space: nowrap; margin-left: .065em; }
   backdrop-filter: blur(20px);
   box-shadow: var(--rim), 0 2px 8px #00173329;
 }
+.layouts::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 12px) / 3);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 1px 5px #0002;
+  transition: transform 420ms var(--ease);
+}
+[data-layout="split"] .layouts::before { transform: translateX(calc(100% + 2px)); }
+[data-layout="tiles"] .layouts::before { transform: translateX(calc(200% + 4px)); }
 .layouts button {
+  transition: color 240ms ease, background-color 200ms ease;
   border-radius: 24px;
   font-size: .86rem;
   font-weight: 510;
@@ -243,7 +290,7 @@ h1 em { white-space: nowrap; margin-left: .065em; }
   min-height: 37px;
 }
 .layouts button:hover { background: #ffffff20; }
-.layouts button[aria-pressed="true"] { background: white; color: var(--ink); box-shadow: 0 1px 5px #0002; }
+.layouts button[aria-pressed="true"] { color: var(--ink); }
 .popover, dialog { background: #151d2df7; backdrop-filter: blur(25px); border: 0; border-radius: 19px; box-shadow: var(--shadow); color: #fff; }
 .popover {
   position: absolute;
@@ -290,16 +337,18 @@ article p { margin-bottom: 19px; }
 .gallery-copy { padding: clamp(30px,3vw,50px); align-self: center; }
 .gallery h2 { font-size: clamp(2.7rem, 3.65vw, 3.65rem); }
 .choices { margin: 32px 0 22px; display: flex; flex-wrap: wrap; gap: 8px; }
-.choices a { color: #37445c; font-size: .86rem; font-weight: 530; border: 1px solid #cfdaec; border-radius: 30px; padding: 8px 13px; }
+.choices a { transition: color .24s, background-color .24s, border-color .24s; color: #37445c; font-size: .86rem; font-weight: 530; border: 1px solid #cfdaec; border-radius: 30px; padding: 8px 13px; }
 .choices a:hover { background: #fff; }
 .choices a[aria-current] { color: white; background: var(--blue); border-color: var(--blue); }
 .caption { min-height: 5.1em; }
 .small { font-size: .78rem; color: #51617c; margin-top: 1rem; }
 .stage { position: relative; background: #a4c4f2 url("images/alpine.webp") center / cover; }
-.stage a { position: absolute; inset: 0; padding: 8%; display: grid; place-items: center; cursor: zoom-in; }
+.stage a, .stage .outgoing { position: absolute; inset: 0; padding: 8%; display: grid; place-items: center; cursor: zoom-in; }
 .stage img, .installer img { box-shadow: 0 22px 48px #00143a33,0 2px 6px #05152b26; border-radius: 10px; }
 .stage img { max-height: 100%; width: auto; min-height: 0; }
-.stage a[data-view="taskbar"] img { border-radius: 0; }
+.stage img:not([src$="taskbar.png"]), .popover img, .full-image img:not([src$="taskbar.png"]) { background-color: #151d2d; }
+.stage a[data-view="taskbar"] img, .stage .outgoing img[src$="taskbar.png"] { border-radius: 0; }
+.stage .outgoing { pointer-events: none; z-index: 1; }
 .stage .icon { position: absolute; right: 15px; bottom: 15px; color: white; background: #111b33cc; border-radius: 50%; width: 40px; height: 40px; padding: 10px; }
 .stage a:hover .icon { background: var(--blue); }
 .stage a:focus-visible { outline-offset: -4px; }
@@ -351,11 +400,75 @@ body:has(dialog[open]) { overflow: hidden; }
 .full-image.zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
-  .popover:not([hidden]), dialog[open], .stage a:not([hidden]) { animation: rise .2s ease-out; }
-  @keyframes rise { from { transform: translateY(7px); opacity: .2; } }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  .intro > * { animation: arrive 650ms var(--ease) backwards; }
+  .intro h1 { animation-delay: 45ms; }
+  .intro > p { animation-delay: 95ms; }
+  .intro .actions, .intro .compatibility { animation-delay: 145ms; }
+  .bar, .layouts { animation: arrive 760ms var(--ease) 180ms backwards; }
+  .hint { animation: fade-in .55s ease .46s backwards; }
+  .hint path { animation: draw .68s var(--ease) .59s backwards; stroke-dasharray: 150; }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes draw { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
+
+  .popover:not([hidden]), dialog[open], .header:has(#menu[aria-expanded="true"]) nav {
+    animation: unfold .34s var(--ease);
+    transform-origin: bottom center;
+  }
+  dialog[open] { transform-origin: center; }
+  .header:has(#menu[aria-expanded="true"]) nav { transform-origin: top right; }
+  @keyframes unfold { from { opacity: 0; transform: translateY(6px) scale(.966); } }
+  .stage a:not([hidden]) img { animation: swap 440ms var(--ease); }
+  .stage .outgoing img { animation: depart 280ms ease both; }
+  @keyframes swap { from { opacity: 0; transform: translateY(10px) scale(.978); } }
+  @keyframes depart { to { opacity: 0; transform: translateY(-5px) scale(.986); } }
+  .popover, dialog {
+    transition: opacity .19s ease, scale .24s var(--ease), display .24s allow-discrete, overlay .24s allow-discrete;
+  }
+  .popover[hidden], dialog:not([open]) { opacity: 0; scale: .97; }
+  dialog::backdrop { transition: background-color .25s, display .25s allow-discrete, overlay .25s allow-discrete; }
+  dialog:not([open])::backdrop { background: transparent; }
+  .text-link .icon { transition: transform .3s var(--ease); }
+  .text-link:hover .icon { transform: translateX(4px); }
+  .installer img { transition: transform .58s var(--ease); }
+  .installer:hover img { transform: translateY(-5px); }
+  summary::after { transition: transform .34s var(--ease); }
+  details[open] summary::after { content: "+"; transform: rotate(45deg); }
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size .44s var(--ease), opacity .32s ease, content-visibility .44s allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+
+  /* Keep native scrolling. The wallpaper trails the page as the hero leaves. */
+  @supports (animation-timeline: view()) {
+    .landscape { view-timeline-name: --vista; }
+    .landscape::before {
+      animation: mountain linear both;
+      animation-timeline: --vista;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes mountain { to { transform: translateY(12%) scale(1.055); } }
+    .stage { view-timeline-name: --gallery; overflow: clip; }
+    .stage a, .stage .outgoing {
+      animation: float-shot linear both;
+      animation-timeline: --gallery;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes float-shot { from { translate: 0 15px; } to { translate: 0 -15px; } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .apps button:hover .app-icon, .apps button:focus-visible .app-icon { transform: none; }
 }
 @media (min-aspect-ratio: 2/1) {
   .landscape::before { background-size: 100% 100%, cover; background-position: center 55%; }
@@ -386,7 +499,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .gallery, .faq .shell { grid-template-columns: 1fr; gap: 0; }
   .stage { aspect-ratio: 1.65; }
   .gallery-copy { padding: 40px; }
-  .caption { min-height: auto; }
+  .caption { min-height: 3.4em; }
   .choices { margin: 22px 0 14px; }
   .setup { gap: 4%; }
   .installer { width: 100%; }
@@ -441,7 +554,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .bar button { height: 46px; }
   .bar .music, .bar .cpu { display: none; }
   .zone:not(.apps) button { padding: 0 5px; }
-  [data-layout]:not([data-layout="tiles"]) .zone:not(.apps) button + button::before { display: none; }
+  .zone:not(.apps) button + button::before { display: none; }
   .bar .weather svg { width: 32px; }
   .bar .clock { font-size: .76rem; }
   .bar small { font-size: .65rem; }
@@ -450,7 +563,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .gallery-copy { padding: 32px 23px; }
   .choices { gap: 7px; }
   .choices a { font-size: .79rem; padding: 9px 12px; }
-  .stage a { padding: 7%; }
+  .stage a, .stage .outgoing { padding: 7%; }
   .stage .icon { width: 34px; height: 34px; padding: 8px; bottom: 8px; right: 8px; }
   footer { flex-direction: column; align-items: flex-start; }
   footer nav { gap: 12px 18px; }
@@ -468,10 +581,25 @@ body:has(dialog[open]) { overflow: hidden; }
   .hint svg { width: 42px; }
   .apps button { width: 9vw; max-width: 40px; }
   .apps .app-icon { flex: none; }
-  .status, .widgets { display: none; }
-  .bar { width: fit-content; margin-inline: auto; padding: 0 4px; }
+  .status { display: none; }
+  .widgets {
+    width: 0;
+    opacity: 0;
+    padding: 0;
+    visibility: hidden;
+    transform: translateX(12px) scale(.88);
+    transition: width var(--glide), opacity .22s, transform var(--glide), visibility 0s .28s;
+  }
+  .bar { width: fit-content; margin-inline: auto; padding: 0 4px; gap: 0; }
   .apps, [data-layout="tiles"] .apps { gap: 1.35vw; }
-  [data-layout="split"] .widgets { display: flex; }
+  [data-layout="split"] .widgets {
+    width: 48px;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: width var(--glide), opacity .35s ease .1s, transform var(--glide);
+  }
   [data-layout="split"] .apps { gap: 1px; }
   [data-layout="split"] .bar { gap: 7px; }
   .layouts button { padding-inline: 13px; min-height: 37px; font-size: .8rem; }
@@ -480,19 +608,25 @@ body:has(dialog[open]) { overflow: hidden; }
   .setup .button { width: 100%; }
   .setup .actions { justify-content: center; }
   .stage { aspect-ratio: 1.12; }
+  .caption { min-height: 5.1em; }
+  .apps .app-icon { width: 26px; height: 26px; }
   .lightbox { padding: 5px 9px 11px; }
 }
 @media (max-width: 380px) {
   .header { gap: 6px; }
   .github { padding: 7px 10px; }
   .bar { padding: 0; }
-  .apps .app-icon { transform: scale(.83); }
+  .apps .app-icon { width: 23px; height: 23px; }
+  .caption { font-size: .89rem; min-height: 5.1em; }
   .apps, [data-layout="tiles"] .apps { gap: 2px; }
   .layouts button { padding-inline: 11px; }
   [data-layout="split"] .apps { padding-inline: 1px; }
   [data-layout="split"] .bar { gap: 3px; }
   .hint { right: 17%; }
   .intro .compatibility { font-size: .67rem; }
+}
+@media (max-width: 345px) {
+  .caption { min-height: 6.8em; }
 }
 @media (forced-colors: active) {
   button, .button, .release { border: 1px solid ButtonText; }

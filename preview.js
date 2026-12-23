@@ -1,4 +1,37 @@
 (() => {
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const ease = 'cubic-bezier(.22,.8,.24,1)';
+  const running = new Set();
+
+  function animate(element, frames, options) {
+    if (!motion.matches || !element.animate) return;
+    const animation = element.animate(frames, { easing: ease, ...options });
+    running.add(animation);
+    animation.onfinish = animation.oncancel = () => running.delete(animation);
+  }
+  motion.addEventListener('change', () => {
+    if (!motion.matches) for (const animation of running) animation.cancel();
+  });
+
+  // Content stays readable without JS. Only animate on the first approach.
+  if (motion.matches && 'IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target;
+        reveal.unobserve(item);
+        if (entry.boundingClientRect.top < 0 || item.matches(':focus-within')) continue;
+        animate(item, [
+          { transform: 'translateY(26px)', opacity: .08 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: 720, delay: Math.min(order++, 3) * 65, fill: 'backwards' });
+      }
+    }, { rootMargin: '0px 0px -4% 0px' });
+    const sections = '.features > :is(h2, p), .columns article, .gallery, .setup > *, .faq .shell > *, footer';
+    document.querySelectorAll(sections).forEach(item => reveal.observe(item));
+  }
+
   const menu = document.querySelector('#menu');
   const nav = document.querySelector('#navigation');
   menu.hidden = false;
@@ -92,14 +125,26 @@
       if (document.activeElement === document.body) closeButton.focus({ preventScroll: true });
       positionPreview();
     }
-    left.addEventListener('click', () => {
-      group.insertBefore(active, active.previousElementSibling);
+    function swap(first, second) {
+      // Start from the current visual positions even if the last move is in flight.
+      const pair = [first, second];
+      const start = pair.map(pin => pin.getBoundingClientRect().left);
+      for (const pin of pair) pin.getAnimations().forEach(effect => {
+        if (effect.id === 'reorder') effect.cancel();
+      });
+      group.insertBefore(second, first);
       refresh();
-    });
-    right.addEventListener('click', () => {
-      group.insertBefore(active.nextElementSibling, active);
-      refresh();
-    });
+      pair.forEach((pin, index) => {
+        const dx = start[index] - pin.getBoundingClientRect().left;
+        animate(pin, [
+          { transform: 'translateX(' + dx + 'px)' },
+          { transform: 'translate(' + dx * .42 + 'px,' + (pin === active ? -6 : 4) + 'px)', offset: .5 },
+          { transform: 'none' }
+        ], { id: 'reorder', duration: 410 });
+      });
+    }
+    left.addEventListener('click', () => swap(active.previousElementSibling, active));
+    right.addEventListener('click', () => swap(active, active.nextElementSibling));
     refresh();
   }
 

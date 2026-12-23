@@ -13,14 +13,43 @@
 
   const plainClick = event => !(event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
 
+  const stage = document.querySelector('.stage');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  let selected = 0;
+  let displayed = 0;
+
+  function fadePrevious() {
+    stage.querySelector('.outgoing')?.remove();
+    if (!motion.matches) return;
+    const outgoing = document.createElement('div');
+    outgoing.className = 'outgoing';
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.append(slides[displayed].querySelector('img').cloneNode());
+    stage.append(outgoing);
+    const clear = () => outgoing.remove();
+    outgoing.addEventListener('animationend', clear, { once: true });
+    outgoing.addEventListener('animationcancel', clear, { once: true });
+    setTimeout(clear, 500);
+  }
+
   links.forEach((link, i) => {
-    link.addEventListener('click', event => {
+    link.addEventListener('click', async event => {
       if (!plainClick(event)) return;
       event.preventDefault();
+      selected = i;
       for (const option of links) option.removeAttribute('aria-current');
       link.setAttribute('aria-current', 'true');
-      for (const slide of slides) slide.hidden = slide !== slides[i];
-      caption.textContent = slides[i].querySelector('img').alt;
+      if (displayed === i) return;
+      const next = slides[i].querySelector('img');
+      next.loading = 'eager';
+      // Keep the current image on screen until the chosen one can be painted.
+      try { await next.decode(); } catch { /* The original link and alt text still work. */ }
+      if (selected !== i || displayed === i) return;
+      fadePrevious();
+      slides[displayed].hidden = true;
+      slides[i].hidden = false;
+      displayed = i;
+      caption.textContent = next.alt;
     });
   });
 
