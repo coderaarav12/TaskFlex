@@ -636,7 +636,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* The landscape and bar share one sticky viewport. Native scrolling drives the tour. */
 .tour { position: relative; }
-.tour-cue, .step-label, .illustration { display: none; }
+.tour-cue, .capture { display: none; }
 .chapter > .icon { width: 32px; height: 32px; margin-bottom: 18px; color: var(--blue); }
 .chapter h3 em { color: inherit; font: inherit; letter-spacing: inherit; }
 .chapter { display: flex; flex-direction: column; align-items: start; height: 100%; }
@@ -720,19 +720,6 @@ body:has(dialog[open]) { overflow: hidden; }
   transition: opacity .13s ease-out, transform .22s ease-out;
 }
 .touring .scene:not([inert]) ~ .scene[inert] .chapter > * { transform: translateY(26px); }
-.touring .step-label {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  text-transform: uppercase;
-  font-size: .8rem;
-  font-weight: 730;
-  color: var(--blue);
-  letter-spacing: .12em;
-  margin-bottom: clamp(10px,2svh,20px);
-}
-.step-label span { font-variant-numeric: tabular-nums; color: #364b68; }
-.step-label span::after { content: ""; display: inline-block; width: 40px; height: 1px; vertical-align: middle; margin-left: 13px; background: #7797c3; }
 .touring h3 {
   font-size: clamp(3rem,min(5.6vw,9.8svh),5.4rem);
   line-height: .98;
@@ -745,7 +732,7 @@ body:has(dialog[open]) { overflow: hidden; }
   font: italic 400 1.12em/.99 "Instrument Serif", Georgia, serif;
   letter-spacing: -.038em;
 }
-.touring .chapter > p:not(.step-label) {
+.touring .chapter > p {
   max-width: 410px;
   font-size: clamp(.96rem,1.25vw,1.12rem);
   line-height: 1.52;
@@ -767,84 +754,66 @@ body:has(dialog[open]) { overflow: hidden; }
 .touring .demo :is(.bar, .layouts, .popover) { pointer-events: auto; }
 .touring + main { padding-top: clamp(60px,8vw,105px); }
 
-/* Each graphic is made of separate controls, attached to the same scroll position. */
-.touring .illustration {
+/* Show the same unmodified application captures used in the full-size viewer. */
+.touring .capture {
   display: grid;
   place-items: center;
   position: relative;
   width: 100%;
   height: 100%;
   min-width: 0;
-  color: white;
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(.75rem,1.23vw,1.16rem);
-  perspective: 850px;
+  min-height: 0;
+  container-type: size;
 }
-.showcase, .reading {
-  background: linear-gradient(115deg,#253750f7,#101c37f7);
-  box-shadow: inset 0 0 0 1px #ffffff55, inset 0 2px 6px #ffffff14, 0 24px 48px -15px #08183a66, 0 4px 8px #1f407024;
-  border-radius: 1.55em;
+.touring .capture a {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #202123;
+  box-shadow: 0 22px 44px -12px #07153159, 0 4px 12px #11204629;
 }
-.showcase { width: min(94%,24em); padding: 1.55em; }
-.reel { position: absolute; inset: 0 8% 0 0; perspective: 850px; }
-.reading {
-  width: min(92%,22em);
-  height: 7.3em;
-  padding-inline: 1.6em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1em;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  backface-visibility: hidden;
-}
-.reading strong { display: block; white-space: nowrap; line-height: 1.2; font-size: 1.75em; letter-spacing: -.04em; font-weight: 590; }
-.reading span { color: #c7d3ee; font-size: .85em; font-weight: 520; }
-.reading svg { width: 46%; color: var(--tint); }
-.reel-dots { position: absolute; right: 2.5%; display: grid; gap: .62em; }
-.reel-dots i { width: .55em; height: .55em; border-radius: 100%; background: var(--blue); }
-.radios { display: flex; gap: .75em; justify-content: space-between; margin-bottom: 1.3em; }
-.radios span { display: grid; gap: .65em; text-align: center; flex: 1; font-size: .73em; white-space: nowrap; }
-.radios .icon { padding: 1.16em; width: 100%; height: 4em; border-radius: .85em; background: #ffffff14; stroke-width: 1.7; }
-.radios span:first-child .icon { background: #80d6ff; color: #102239; }
-.radios span:nth-child(2) .icon { background: var(--radio); color: var(--ink-color); }
-.fader, .meter { display: grid; align-items: center; gap: 1em; grid-template-columns: 1.35em 1fr 2.5em; }
-.fader + .fader { margin-top: 1.2em; }
-.fader span, .meter span:nth-child(2) { border-radius: 1em; background: #ffffff30; height: .32em; }
-.illustration b { text-align: right; font-size: .84em; font-weight: 550; }
-.fader i, .meter i { display: block; position: relative; height: 100%; background: var(--tint,#80d6ff); border-radius: inherit; }
-.fader i::after {
+.touring .scene:not([inert]) .capture a { pointer-events: auto; }
+.touring .capture img { width: 100%; height: auto; transform-origin: top left; }
+.layout-capture a { width: min(100cqw, 119cqh); aspect-ratio: 1030/748; }
+.quick-capture a { width: min(366px, 94cqw, 88cqh); aspect-ratio: 366/353; }
+/* The focus outline follows existing controls in each capture. */
+:is(.layout-capture, .quick-capture) a::after {
   content: "";
   position: absolute;
-  top: 50%; right: 0;
-  transform: translate(50%,-50%);
-  width: .72em;
-  height: .72em;
-  border-radius: 100%;
-  background: #80d6ff;
-  box-shadow: 0 0 0 .26em #30405a, 0 0 0 .32em #ffffff40;
+  pointer-events: none;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1.5px #82cdff, 0 0 0 600px #090d1940;
+  opacity: var(--highlight, 0);
 }
-.meter-title { display: flex; align-items: center; gap: .65em; font-weight: 580; padding-bottom: .9em; border-bottom: 1px solid #ffffff22; }
-.meter-title small { color: #c1cfea; font-size: .72em; margin-left: auto; font-weight: 420; }
-.meter { grid-template-columns: 5.1em 1fr 2.4em; margin-top: 1em; }
-.meter span:first-child { font-size: .88em; }
-.meter span:nth-child(2) { height: .45em; }
-
-
+.layout-capture a::after { left: 50%; top: 65.6%; width: 44.3%; height: 8%; }
+.quick-capture a::after {
+  left: 5%;
+  top: calc(6% + 48% * var(--slider, 0));
+  width: calc(30% + 61% * var(--slider, 0));
+  height: calc(16% - 1% * var(--slider, 0));
+}
+.accounts-capture a {
+  width: min(460px, 92cqw, calc(59cqh + 33cqh * var(--detail, 0)));
+  height: min(733px, 146.6cqw, 94cqh);
+}
+.accounts-capture img { position: relative; }
+@media (max-width:760px) {
+  .touring .capture { width: min(96%, 470px); }
+  .layout-capture a { width: min(100cqw, 116cqh); }
+  .accounts-capture a { width: min(92cqw, calc(55.23cqh + 49.77cqh * var(--detail, 0))); height: min(146.6cqw, 88cqh); }
+}
 @media (max-width:1010px) { .touring .features { width: 88%; } }
 @media (max-width:760px) {
-  .touring .scene { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 0; justify-items: center; }
+  .touring .scene { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); gap: 0; justify-items: center; }
   .touring .features { width: 95%; top: calc(var(--offset, 0px) + 90px); }
   .touring .chapter { align-items: center; text-align: center; }
-  .touring .step-label { font-size: .68rem; margin-bottom: 10px; }
   .touring h3 { font-size: clamp(2rem,8.5vw,3rem); margin-bottom: 12px; }
   .touring .chapter em { display: inline; }
-  .touring .chapter > p:not(.step-label) { max-width: min(92%,415px); font-size: .92rem; text-wrap: balance; margin-bottom: 12px; }
+  .touring .chapter > p { max-width: min(92%,415px); font-size: .92rem; text-wrap: balance; margin-bottom: 12px; }
   .touring .chapter .text-link { font-size: .8rem; padding: 7px 14px; }
-  .touring .illustration { width: min(100%,390px); font-size: clamp(.72rem,1.72svh,1rem); }
-  .reading { height: 6.2em; }
+
   .touring .tour-cue { display: none; }
   .touring .hint { right: 12%; }
   .touring .hint { font-size: 0; }
@@ -852,21 +821,16 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-height:735px) and (max-width:760px) {
   .touring .features { top: calc(var(--offset, 0px) + 69px); }
-  .touring .chapter > p:not(.step-label) { font-size: .85rem; line-height: 1.35; margin-bottom: 8px; }
+  .touring .chapter > p { font-size: .85rem; line-height: 1.35; margin-bottom: 8px; }
   .touring h3 { margin-bottom: 8px; }
-  .touring .illustration { font-size: .72rem; }
-
-
 }
 @media (max-height:660px) and (min-width:761px) {
   .touring .header { height: 64px; }
-  .touring .illustration { font-size: .8rem; }
   .touring .features { top: calc(var(--offset, 0px) + 71px); }
   .touring .demo { padding-top: 85px; margin-bottom: 18px; }
-
   .touring .popover { bottom: calc(100% - 74px); }
   .touring h3 { font-size: 3rem; }
-  .touring .chapter > p:not(.step-label) { font-size: .9rem; line-height: 1.4; }
+  .touring .chapter > p { font-size: .9rem; line-height: 1.4; }
 }
 @media (min-width:761px) and (max-width:870px) {
   .touring .intro { padding-top: 32px; }

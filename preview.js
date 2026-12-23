@@ -78,14 +78,9 @@
   const bar = demo.querySelector('.bar');
   const widgets = demo.querySelector('.widgets');
   const scenes = [...features.querySelectorAll('.scene')].map(item => ({
-    item, art: item.querySelector('.illustration')
+    item, art: item.querySelector('.capture'), image: item.querySelector('.capture img')
   }));
-  const cards = [...features.querySelectorAll('.reading')];
-  const dots = features.querySelectorAll('.reel-dots i');
-  const sliders = features.querySelectorAll('.fader');
-  const meters = features.querySelectorAll('.meter');
-  const bluetooth = features.querySelector('.radios span:nth-child(2)');
-  const stops = [.59, 1.55, 2.75];
+  const stops = [.64, 1.55, 2.84];
 
   let travel = 280;
   let phone = false;
@@ -122,41 +117,26 @@
     layout(Math.round(value));
   }
 
-  function drawStack(p) {
-    const position = smooth(.31, .53, p) + smooth(.65, .92, p);
-    cards.forEach((card, i) => {
-      const delta = i - position;
-      const depth = Math.abs(delta);
-      const y = Math.sign(delta) * (Math.min(depth, 1) * 83 + Math.max(0, depth - 1) * 31);
-      card.style.transform = 'translate(-50%, -50%) translateY(' + y + '%) rotateX(' +
-        (-delta * 14) + 'deg) scale(' + (1 - .11 * depth) + ')';
-      card.style.opacity = 1 - smooth(.05, 1.85, depth) * .97;
-      card.style.zIndex = String(Math.round(100 - 40 * depth));
-      dots[i].style.opacity = .24 + .76 * clamp(1 - depth);
-      dots[i].style.transform = 'scale(' + (1 + .35 * clamp(1 - depth)) + ')';
-    });
-  }
-
-  function fill(row, value) {
-    const label = row.querySelector('b');
-    const text = Math.round(value) + '%';
-    if (label.textContent !== text) label.textContent = text;
-    row.querySelector('i').style.width = value + '%';
-  }
-
-  function drawControls(p) {
-    const on = smooth(1.21, 1.42, p);
-    bluetooth.style.setProperty('--radio', 'rgba(128,214,255,' + (.1 + .9 * on) + ')');
-    bluetooth.style.setProperty('--ink-color', on > .55 ? '#102239' : 'white');
-    fill(sliders[0], 22 + 58 * smooth(1.15, 1.6, p));
-    fill(sliders[1], 78 - 46 * smooth(1.41, 1.88, p));
-  }
-
-  function drawAccounts(p) {
-    meters.forEach((meter, i) => {
-      const begin = 2.005 + i * .12;
-      fill(meter, Number(meter.dataset.value) * smooth(begin, begin + .47, p));
-    });
+  // Focus the real controls in the public screenshots without altering their values.
+  function frameCapture(image, index, p) {
+    const view = image.parentElement.style;
+    if (index === 0) {
+      // Frame the Layout pane and call out the CPU / RAM stack.
+      const focus = smooth(.29, .57, p);
+      image.style.transform = 'translate(' + (-34 * focus) + '%, ' + (-8.6 * focus) +
+        '%) scale(' + (1 + .34 * focus) + ')';
+      view.setProperty('--highlight', smooth(.54, .63, p) * (1 - smooth(.76, .88, p)));
+    } else if (index === 1) {
+      // Move the focus from Wi-Fi to brightness, keeping the whole flyout visible.
+      view.setProperty('--slider', smooth(1.3, 1.53, p));
+      view.setProperty('--highlight', smooth(1.14, 1.25, p) * (1 - smooth(1.67, 1.79, p)));
+    } else {
+      // Pan down the tall accounts panel, then pull back to show the whole screenshot.
+      const fraction = smooth(2.23, 2.61, p);
+      view.setProperty('--detail', 1 - smooth(2.61, 2.83, p));
+      image.style.transform = 'translateY(' + (-fraction * 100) + '%)';
+      image.style.top = (fraction * 100) + '%';
+    }
   }
 
   function drawStory(p) {
@@ -171,7 +151,7 @@
     landscape.style.setProperty('--guide', 1 - smooth(0, .09, p));
     landscape.style.setProperty('--scenery', smooth(.015, .25, p));
     landscape.style.setProperty('--travel', p / 3);
-    scenes.forEach(({ item, art }, i) => {
+    scenes.forEach(({ item, art, image }, i) => {
       const first = i === 0;
       const last = i === 2;
       const enter = first ? smooth(.016, .29, p) : smooth(i - .19, i + .14, p);
@@ -189,9 +169,7 @@
       art.style.opacity = Math.min(1, enter * 2.4) * (1 - smooth(.38, 1, leave));
       art.style.transform = 'translate(' + x + '%, ' + y + 'px) perspective(800px) rotateX(' +
         (above * 31 - leave * 17) + 'deg) scale(' + scale + ')';
-      if (i === 0) drawStack(p);
-      if (i === 1) drawControls(p);
-      if (i === 2) drawAccounts(p);
+      frameCapture(image, i, p);
     });
   }
 
@@ -240,7 +218,8 @@
   function configureTour() {
     // Short landscape screens, large zoom, and reduced motion keep the linear page.
     const possible = motion.matches && innerHeight >= 600 && innerWidth >= 320 &&
-      CSS.supports('position', 'sticky') && CSS.supports('height', '100svh');
+      CSS.supports('position', 'sticky') && CSS.supports('height', '100svh') &&
+      CSS.supports('width', '1cqw');
     if (enabled === possible) return measure();
     enabled = possible;
     tour.classList.toggle('touring', enabled);
