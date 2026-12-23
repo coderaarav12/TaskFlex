@@ -28,7 +28,7 @@
         ], { duration: 720, delay: Math.min(order++, 3) * 65, fill: 'backwards' });
       }
     }, { rootMargin: '0px 0px -4% 0px' });
-    const sections = '.features > :is(h2, p), .columns article, .gallery, .setup > *, .faq .shell > *, footer';
+    const sections = '.gallery, .setup > *, .faq .shell > *, footer';
     document.querySelectorAll(sections).forEach(item => reveal.observe(item));
   }
 
@@ -66,13 +66,233 @@
     if (returnFocus) trigger.focus({ preventScroll: true });
   }
 
-  for (const mode of modes) {
-    mode.addEventListener('click', () => {
-      closePreview(false);
-      demo.dataset.layout = mode.dataset.mode;
-      for (const option of modes) option.setAttribute('aria-pressed', String(mode === option));
+  // A sticky viewport is followed by 3 equal spans of native scroll distance.
+  // No wheel handlers, timers or checkpoints. Reversing scroll retraces each pose.
+  const tour = document.querySelector('.tour');
+  const landscape = tour.querySelector('.landscape');
+  const intro = landscape.querySelector('.intro');
+  const features = tour.querySelector('.features');
+  const cue = tour.querySelector('.tour-cue');
+  const start = document.createElement('span');
+  start.className = 'tour-start';
+  const bar = demo.querySelector('.bar');
+  const widgets = demo.querySelector('.widgets');
+  const scenes = [...features.querySelectorAll('.scene')].map(item => ({
+    item, art: item.querySelector('.illustration')
+  }));
+  const cards = [...features.querySelectorAll('.reading')];
+  const dots = features.querySelectorAll('.reel-dots i');
+  const sliders = features.querySelectorAll('.fader');
+  const meters = features.querySelectorAll('.meter');
+  const bluetooth = features.querySelector('.radios span:nth-child(2)');
+  const stops = [.59, 1.55, 2.75];
+
+  let travel = 280;
+  let phone = false;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const smooth = (a, b, x) => {
+    const n = clamp((x - a) / (b - a));
+    return n * n * (3 - 2 * n);
+  };
+  let enabled = false;
+  let offset = 0;
+  let distance = 1;
+  let progress = 0;
+  let manual = null;
+  let current = 0;
+  let frame = 0;
+  let lastTime = 0;
+
+  function layout(index) {
+    const name = modes[index].dataset.mode;
+    if (demo.dataset.layout === name) return;
+    demo.dataset.layout = name;
+    modes.forEach((option, i) => option.setAttribute('aria-pressed', String(i === index)));
+  }
+
+  function drawBar(value) {
+    // The active surface flows from a single rail into three groups, then individual tiles.
+    const dock = Math.max(0, 1 - value);
+    const tiles = Math.max(0, value - 1);
+    const split = 1 - dock - tiles;
+    demo.style.setProperty('--dock', dock);
+    demo.style.setProperty('--split', split);
+    demo.style.setProperty('--tiles', tiles);
+    widgets.inert = window.innerWidth <= 565 && split < .35;
+    layout(Math.round(value));
+  }
+
+  function drawStack(p) {
+    const position = smooth(.31, .53, p) + smooth(.65, .92, p);
+    cards.forEach((card, i) => {
+      const delta = i - position;
+      const depth = Math.abs(delta);
+      const y = Math.sign(delta) * (Math.min(depth, 1) * 83 + Math.max(0, depth - 1) * 31);
+      card.style.transform = 'translate(-50%, -50%) translateY(' + y + '%) rotateX(' +
+        (-delta * 14) + 'deg) scale(' + (1 - .11 * depth) + ')';
+      card.style.opacity = 1 - smooth(.05, 1.85, depth) * .97;
+      card.style.zIndex = String(Math.round(100 - 40 * depth));
+      dots[i].style.opacity = .24 + .76 * clamp(1 - depth);
+      dots[i].style.transform = 'scale(' + (1 + .35 * clamp(1 - depth)) + ')';
     });
   }
+
+  function fill(row, value) {
+    const label = row.querySelector('b');
+    const text = Math.round(value) + '%';
+    if (label.textContent !== text) label.textContent = text;
+    row.querySelector('i').style.width = value + '%';
+  }
+
+  function drawControls(p) {
+    const on = smooth(1.21, 1.42, p);
+    bluetooth.style.setProperty('--radio', 'rgba(128,214,255,' + (.1 + .9 * on) + ')');
+    bluetooth.style.setProperty('--ink-color', on > .55 ? '#102239' : 'white');
+    fill(sliders[0], 22 + 58 * smooth(1.15, 1.6, p));
+    fill(sliders[1], 78 - 46 * smooth(1.41, 1.88, p));
+  }
+
+  function drawAccounts(p) {
+    meters.forEach((meter, i) => {
+      const begin = 2.005 + i * .12;
+      fill(meter, Number(meter.dataset.value) * smooth(begin, begin + .47, p));
+    });
+  }
+
+  function drawStory(p) {
+    const depart = smooth(0, .17, p);
+    const lift = depart * 70;
+    const head = Math.min(offset, Math.max(0, scrollY));
+    landscape.style.setProperty('--header-y', head + 'px');
+    intro.style.clipPath = lift ? 'inset(' + lift + '% 0 0)' : 'none';
+    intro.style.transform = 'translateY(' + (-lift) + '%)';
+    intro.style.opacity = 1 - smooth(.035, .166, p);
+    intro.inert = cue.inert = p > .122;
+    landscape.style.setProperty('--guide', 1 - smooth(0, .09, p));
+    landscape.style.setProperty('--scenery', smooth(.015, .25, p));
+    landscape.style.setProperty('--travel', p / 3);
+    scenes.forEach(({ item, art }, i) => {
+      const first = i === 0;
+      const last = i === 2;
+      const enter = first ? smooth(.016, .29, p) : smooth(i - .19, i + .14, p);
+      const leave = last ? 0 : smooth(i + .78, i + 1.11, p);
+      const visibility = enter * (1 - leave);
+      item.inert = p < (first ? .14 : i - .04) || (!last && p >= i + .96);
+      item.style.visibility = visibility === 0 ? 'hidden' : 'visible';
+      if (!visibility) return;
+
+      // The incoming panel unfolds from the taskbar while the previous one recedes.
+      const above = 1 - enter;
+      const y = travel * (above - (phone ? .16 : .28) * leave);
+      const x = (phone ? 0 : 12) * (above - leave);
+      const scale = 1 - .68 * above - .27 * leave;
+      art.style.opacity = Math.min(1, enter * 2.4) * (1 - smooth(.38, 1, leave));
+      art.style.transform = 'translate(' + x + '%, ' + y + 'px) perspective(800px) rotateX(' +
+        (above * 31 - leave * 17) + 'deg) scale(' + scale + ')';
+      if (i === 0) drawStack(p);
+      if (i === 1) drawControls(p);
+      if (i === 2) drawAccounts(p);
+    });
+  }
+
+  function render(now) {
+    frame = 0;
+    if (!enabled) return;
+    const target = clamp((scrollY - offset) / distance) * 3;
+    if (target > .005) manual = null;
+    // Dampen discrete mouse-wheel steps without changing the browser's scroll position.
+    const dt = Math.min(36, Math.max(1, now - lastTime));
+    lastTime = now;
+    const blend = 1 - Math.exp(-dt / 55);
+    progress += (target - progress) * blend;
+    if (Math.abs(target - progress) < .0005) progress = target;
+    const desired = manual ?? (smooth(.75, 1.25, progress) + smooth(1.75, 2.25, progress));
+    current += (desired - current) * (1 - Math.exp(-dt / (manual === null ? 40 : 95)));
+    if (Math.abs(desired - current) < .001) current = desired;
+    drawStory(progress);
+    drawBar(current);
+    if (target !== progress || desired !== current) frame = requestAnimationFrame(render);
+    else lastTime = 0;
+  }
+
+  function schedule() {
+    if (enabled && !frame) {
+      lastTime = performance.now() - 16;
+      frame = requestAnimationFrame(render);
+    }
+  }
+
+  function measure() {
+    if (!enabled) return;
+    const height = landscape.offsetHeight;
+    offset = Math.max(0, height - window.innerHeight);
+    distance = tour.offsetHeight - height;
+    landscape.style.setProperty('--offset', offset + 'px');
+    landscape.style.setProperty('--foot', height - demo.offsetTop - bar.offsetTop + 22 + 'px');
+    phone = innerWidth <= 760;
+    const art = scenes[0].art;
+    travel = demo.offsetTop + bar.offsetTop + bar.offsetHeight / 2 -
+      (features.offsetTop + art.offsetTop + art.offsetHeight / 2);
+    start.style.top = (offset + distance * stops[0] / 3 + 32) + 'px';
+    schedule();
+  }
+
+  function configureTour() {
+    // Short landscape screens, large zoom, and reduced motion keep the linear page.
+    const possible = motion.matches && innerHeight >= 600 && innerWidth >= 320 &&
+      CSS.supports('position', 'sticky') && CSS.supports('height', '100svh');
+    if (enabled === possible) return measure();
+    enabled = possible;
+    tour.classList.toggle('touring', enabled);
+    cue.hidden = !enabled;
+    if (enabled) {
+      features.removeAttribute('id');
+      start.id = 'features';
+      tour.append(start);
+      landscape.insertBefore(features, demo);
+      measure();
+      progress = clamp((scrollY - offset) / distance) * 3;
+    } else {
+      start.remove();
+      features.id = 'features';
+      tour.append(features);
+      intro.inert = widgets.inert = false;
+      intro.style.removeProperty('opacity');
+      intro.style.removeProperty('transform');
+      intro.style.removeProperty('clip-path');
+      for (const { item } of scenes) {
+        item.inert = false;
+        item.style.removeProperty('visibility');
+      }
+      manual = null;
+      progress = current = 0;
+      layout(0);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!enabled) return;
+    if (active && !document.querySelector('dialog[open]')) closePreview(false);
+    schedule();
+  }, { passive: true });
+  window.addEventListener('resize', configureTour);
+  motion.addEventListener('change', configureTour);
+  configureTour();
+  document.fonts.ready.then(measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(landscape);
+
+  modes.forEach((mode, i) => {
+    mode.addEventListener('click', () => {
+      closePreview(false);
+      if (!enabled) return layout(i);
+      if (progress > .005 || scrollY > offset + 1) {
+        window.scrollTo({ top: offset + distance * stops[i] / 3, behavior: 'smooth' });
+      } else {
+        manual = i;
+        schedule();
+      }
+    });
+  });
 
   function positionPreview() {
     if (!active) return;

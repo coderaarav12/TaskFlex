@@ -18,9 +18,9 @@
   <link rel="preload" as="image" href="images/alpine.webp" fetchpriority="high">
   <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/instrument-serif.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="preview.js?v=3" defer></script>
-  <script src="screenshots.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="preview.js?v=4" defer></script>
+  <script src="screenshots.js?v=4" defer></script>
   <noscript><style>.demo { display: none; } .landscape > noscript { margin: auto auto 50px; width: 92%; }</style></noscript>
 </head>
 <body>
@@ -82,6 +82,7 @@
     <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 16v-3m5 3V8m5 8v-5"/></symbol>
   </svg>
 
+  <div class="tour">
   <div class="landscape">
     <header class="shell header">
       <a class="brand" href="./"><img src="images/taskflex.png" alt="" width="38" height="38">TaskFlex</a>
@@ -105,6 +106,7 @@
       <p class="compatibility">Windows 11 x64 <span>·</span> 24.5 MB <span>·</span> Free for personal use</p>
     </div>
     <section class="demo" aria-label="Interactive taskbar preview with sample data" data-layout="dock">
+      <a class="tour-cue" href="#features" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Scroll to explore</a>
       <div class="hint" aria-hidden="true">Try it out
         <svg viewBox="0 0 67 50"><path d="M2 7c26-11 58 0 53 38m-12-10 12 10 9-14"/></svg>
       </div>
@@ -162,31 +164,89 @@
     </section>
     <noscript><a href="images/taskbar.png"><img src="images/taskbar.png" alt="TaskFlex taskbar with apps and widgets" width="1898" height="83"></a></noscript>
   </div>
-  <main>
     <section class="shell section features" id="features" aria-labelledby="features-heading">
       <p class="eyebrow">Features</p>
       <h2 id="features-heading">More than an <em>app launcher.</em></h2>
       <div class="columns">
-        <article>
-          <svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg>
-          <h3>Stack live widgets</h3>
-          <p>Drag one widget onto another to share a slot. Watch CPU and memory take turns, then hover to pause.</p>
-          <a class="text-link" href="images/layout.png" data-view="layout">See widget layout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <article class="scene">
+          <div class="chapter">
+            <svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg>
+            <p class="step-label"><span>01 / 03</span> Dock</p>
+            <h3>Stack live <em>widgets.</em></h3>
+            <p>Drag one widget onto another to share a slot. Watch CPU, memory, and network readings take turns. Hover to pause.</p>
+            <a class="text-link" href="images/layout.png" data-view="layout">See widget layout <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="illustration stack-show" aria-hidden="true">
+              <div class="reel">
+                <div class="reading" style="--tint:#65ebc8">
+                  <div><span>CPU</span><strong>18%</strong></div>
+                  <svg viewBox="0 0 160 62" fill="none">
+                    <linearGradient id="area0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+                    <path fill="url(#area0)" d="M0 47 8 42 14 44 21 33 27 49 35 43 40 44 48 26 55 36 61 42 69 39 76 8 83 42 92 27 97 40 105 42 114 35 122 45 130 20 138 37 145 32 151 36 160 31V62H0Z"/>
+                    <path stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M0 47 8 42 14 44 21 33 27 49 35 43 40 44 48 26 55 36 61 42 69 39 76 8 83 42 92 27 97 40 105 42 114 35 122 45 130 20 138 37 145 32 151 36 160 31"/>
+                  </svg>
+                </div>
+                <div class="reading" style="--tint:#baa3ff">
+                  <div><span>Memory</span><strong>56%</strong></div>
+                  <svg viewBox="0 0 160 62" fill="none">
+                    <linearGradient id="area1" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+                    <path fill="url(#area1)" d="M0 40 10 40 16 35 27 35 30 34 38 34 43 28 56 28 63 31 69 31 72 30 77 30 81 19 92 19 100 24 112 24 122 22 130 23 138 19 149 19 160 21V62H0Z"/>
+                    <path stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M0 40 10 40 16 35 27 35 30 34 38 34 43 28 56 28 63 31 69 31 72 30 77 30 81 19 92 19 100 24 112 24 122 22 130 23 138 19 149 19 160 21"/>
+                  </svg>
+                </div>
+                <div class="reading" style="--tint:#65c5ff">
+                  <div><span>Network</span><strong>2.8 MB/s</strong></div>
+                  <svg viewBox="0 0 160 62" fill="none">
+                    <linearGradient id="area2" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+                    <path fill="url(#area2)" d="M0 47 7 34 14 44 21 30 30 38 37 21 42 35 48 26 55 36 61 26 69 39 76 27 83 42 92 27 97 40 105 42 114 9 122 45 130 20 138 37 145 32 151 36 160 12V62H0Z"/>
+                    <path stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M0 47 7 34 14 44 21 30 30 38 37 21 42 35 48 26 55 36 61 26 69 39 76 27 83 42 92 27 97 40 105 42 114 9 122 45 130 20 138 37 145 32 151 36 160 12"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="reel-dots"><i></i><i></i><i></i></div>
+            </div>
         </article>
-        <article>
-          <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
-          <h3>Keep controls close</h3>
-          <p>Switch audio outputs, change brightness, or connect to Wi-Fi without leaving your current window.</p>
-          <a class="text-link" href="images/quick.png" data-view="quick">See quick controls <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <article class="scene">
+          <div class="chapter">
+            <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+            <p class="step-label"><span>02 / 03</span> Split</p>
+            <h3>Keep controls <em>close.</em></h3>
+            <p>Group your apps in the middle and keep quick controls on the side. Adjust brightness and volume without leaving your window.</p>
+            <a class="text-link" href="images/quick.png" data-view="quick">See quick controls <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="illustration" aria-hidden="true">
+              <div class="showcase controls-show">
+                <div class="radios">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</span>
+                  <span><svg class="icon" viewBox="0 0 24 24"><path d="m5 6 13 12-6 4V2l6 4-13 12"/></svg>Bluetooth</span>
+                  <span><svg class="icon" viewBox="0 0 24 24"><path d="M10.5 20v-5l-8 2v-3l8-5V4Q12 0 13.5 4v5l8 5v3l-8-2v5l2 1.5h-7Z"/></svg>Airplane mode</span>
+                </div>
+                <div class="fader"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span><i></i></span><b></b></div>
+                <div class="fader"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg><span><i></i></span><b></b></div>
+              </div>
+            </div>
         </article>
-        <article>
-          <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
-          <h3>Track Codex limits</h3>
-          <p>Connect your ChatGPT accounts to compare remaining Codex limits and see when each window resets.</p>
-          <a class="text-link" href="images/accounts.png" data-view="accounts">See account limits <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <article class="scene">
+          <div class="chapter">
+            <svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+            <p class="step-label"><span>03 / 03</span> Tiles</p>
+            <h3>Track Codex <em>limits.</em></h3>
+            <p>Give account meters their own tile. Compare remaining Codex limits across connected ChatGPT accounts and check reset times.</p>
+            <a class="text-link" href="images/accounts.png" data-view="accounts">See account limits <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="illustration" aria-hidden="true">
+              <div class="showcase limits-show">
+                <div class="meter-title"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Codex limits <small>Remaining</small></div>
+                <div class="meter" data-value="76" style="--tint:#65ebc8"><span>Personal</span><span><i></i></span><b></b></div>
+                <div class="meter" data-value="11" style="--tint:#baa3ff"><span>Work A</span><span><i></i></span><b></b></div>
+                <div class="meter" data-value="37" style="--tint:#65c5ff"><span>Work B</span><span><i></i></span><b></b></div>
+              </div>
+            </div>
         </article>
       </div>
     </section>
+  </div>
+  <main>
     <section class="shell gallery" id="screenshots" aria-labelledby="gallery-heading">
       <div class="gallery-copy">
         <p class="eyebrow">Screenshots</p>
@@ -284,7 +344,7 @@
             <p>No. You can pin apps and use local widgets without signing in. Online widgets may require a connected service. TaskFlex saves settings locally. See <a href="https://github.com/coderaarav12/TaskFlex#privacy">privacy details</a>.</p>
           </details>
           <details><summary>What does the desktop preview show?</summary>
-            <p>The preview uses sample weather, music and system readings. It shows your local time and lets you rearrange apps and try layouts in this tab. It leaves your Windows settings untouched.</p>
+            <p>Scroll through Features to try Dock, Split and Tiles, or use the three layout buttons. The preview uses sample weather, music and system readings. It shows your local time and lets you rearrange apps and try layouts in this tab. It leaves your Windows settings untouched.</p>
           </details>
           <details><summary>How do I get updates?</summary>
             <p>Open <strong>Settings → About TaskFlex → Check for updates</strong>. Choose <strong>Install and restart</strong> to download and verify an update. You can also browse <a href="https://github.com/coderaarav12/TaskFlex/releases">all releases</a>.</p>

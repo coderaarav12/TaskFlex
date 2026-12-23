@@ -8,7 +8,7 @@
 
 [![Try the TaskFlex desktop preview with weather, music and system widgets](images/preview.jpg)](https://taskflex.pages.dev/)
 
-[Try the interactive preview](https://taskflex.pages.dev/) to switch between Dock, Split and Tiles. Select a pinned app to move it left or right. The preview uses sample data and leaves your Windows settings untouched.
+[Scroll through the interactive preview](https://taskflex.pages.dev/#features) to see the taskbar change from Dock to Split to Tiles. Scroll back to reverse the tour, or select a layout below the bar. Select a pinned app to move it left or right. The preview uses sample data and leaves your Windows settings untouched.
 
 ## What you can do
 
