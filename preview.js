@@ -1,433 +1,187 @@
-(() => {
-  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-  const ease = 'cubic-bezier(.22,.8,.24,1)';
-  const running = new Set();
+'use strict';
+document.documentElement.classList.remove('no-js');
+const one = (selector, parent = document) => parent.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 740px)');
+const header = one('header');
+const menu = one('.menu');
+const pathFor = shot => 'images/preview/' + shot + '.png';
+const clamp = n => Math.max(0, Math.min(1, n));
 
-  function animate(element, frames, options) {
-    if (!motion.matches || !element.animate) return;
-    const animation = element.animate(frames, { easing: ease, ...options });
-    running.add(animation);
-    animation.onfinish = animation.oncancel = () => running.delete(animation);
+function toggleMenu(open) {
+  header.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick = () => toggleMenu(!header.classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && header.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
   }
-  motion.addEventListener('change', () => {
-    if (!motion.matches) for (const animation of running) animation.cancel();
-  });
+});
 
-  // Content stays readable without JS. Only animate on the first approach.
-  if (motion.matches && 'IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      let order = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const item = entry.target;
-        reveal.unobserve(item);
-        if (entry.boundingClientRect.top < 0 || item.matches(':focus-within')) continue;
-        animate(item, [
-          { transform: 'translateY(26px)', opacity: .08 },
-          { transform: 'none', opacity: 1 }
-        ], { duration: 720, delay: Math.min(order++, 3) * 65, fill: 'backwards' });
-      }
-    }, { rootMargin: '0px 0px -4% 0px' });
-    const sections = '.gallery, .setup > *, .faq .shell > *, footer';
-    document.querySelectorAll(sections).forEach(item => reveal.observe(item));
-  }
-
-  const menu = document.querySelector('#menu');
-  const nav = document.querySelector('#navigation');
-  menu.hidden = false;
-  const menuOpen = () => menu.getAttribute('aria-expanded') === 'true';
-  function setMenu(open) {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
-    if (open) nav.querySelector('a').focus({ preventScroll: true });
-  }
-  menu.addEventListener('click', () => setMenu(!menuOpen()));
-  document.addEventListener('click', event => {
-    if (menuOpen() && !menu.contains(event.target)) setMenu(false);
-  });
-  document.addEventListener('focusin', event => {
-    if (menuOpen() && !nav.contains(event.target) && event.target !== menu) setMenu(false);
-  });
-
-  const demo = document.querySelector('.demo');
-  const modes = demo.querySelectorAll('[data-mode]');
-  const popup = demo.querySelector('.popover');
-  const title = popup.querySelector('#panel-title');
-  const body = popup.querySelector('#panel-body');
-  const closeButton = popup.querySelector('button');
-  let active;
-
-  function closePreview(returnFocus = true) {
-    if (!active) return;
-    const trigger = active;
-    active = null;
-    trigger.setAttribute('aria-expanded', 'false');
-    popup.hidden = true;
-    if (returnFocus) trigger.focus({ preventScroll: true });
-  }
-
-  // A sticky viewport is followed by 3 equal spans of native scroll distance.
-  // No wheel handlers, timers or checkpoints. Reversing scroll retraces each pose.
-  const tour = document.querySelector('.tour');
-  const landscape = tour.querySelector('.landscape');
-  const intro = landscape.querySelector('.intro');
-  const features = tour.querySelector('.features');
-  const cue = tour.querySelector('.tour-cue');
-  const start = document.createElement('span');
-  start.className = 'tour-start';
-  const bar = demo.querySelector('.bar');
-  const widgets = demo.querySelector('.widgets');
-  const scenes = [...features.querySelectorAll('.scene')].map(item => ({
-    item, art: item.querySelector('.capture'), image: item.querySelector('.capture img')
+// All chart values are examples. The seven daily readings sum to the weekly total.
+const days = ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'];
+const tokens = [42100, 80200, 53700, 74000, 18200, 31200, 68400];
+const totals = [[43500,20700,4200],[204300,125900,37600]];
+const tabs = all('.segments button');
+const fmt = new Intl.NumberFormat('en-US');
+function selectView(index) {
+  tabs.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  one('.readings').hidden = index === 2;
+  one('.limits').hidden = index !== 2;
+  if (index === 2) return;
+  one('.total b').textContent = fmt.format(totals[index].reduce((a,b) => a+b));
+  one('.total span').innerHTML = index ? '314K input<br>53.8K output' : '60K input<br>8.4K output';
+  all('dd').forEach((row, i) => row.textContent = fmt.format(totals[index][i]));
+  one('.plot').replaceChildren(...tokens.map((value, i) => {
+    const col = document.createElement('div');
+    const bar = document.createElement('i');
+    bar.style.height = (value / 80200 * 70) + '%';
+    bar.style.animationDelay = (i * 32) + 'ms';
+    if (index) bar.style.background = '#aa96fa';
+    col.title = days[i] + ' · ' + fmt.format(value);
+    col.append(bar, days[i]);
+    return col;
   }));
-  const stops = [.64, 1.55, 2.84];
+}
+tabs.forEach((button, i) => button.onclick = () => selectView(i));
+selectView(0);
+const profiles = [
+  ['personal@example.com', [72, '14 May, 22:10'], [45, '19 May, 08:00']],
+  ['studio@example.com', [8, '14 May, 21:30'], [81, '18 May, 09:45']]
+];
+let profile = 0;
+function account(delta) {
+  profile = (profile + delta + profiles.length) % profiles.length;
+  const [email, short, weekly] = profiles[profile];
+  one('.account strong').textContent = email;
+  one('.account span').textContent = (profile+1) + ' / ' + profiles.length;
+  one('.meters').innerHTML = [short, weekly].map(([value, reset], i) =>
+    '<div><b>' + (i ? 'Weekly' : '5h') + '<span>' + value + '% left</span></b>' +
+    '<i style="--amount:' + value + '%"></i><small>Resets ' + reset + '</small></div>'
+  ).join('');
+}
+all('.account button').forEach((button, i) => button.onclick = () => account(i ? 1 : -1));
+account(0);
 
-  let travel = 280;
-  let phone = false;
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const smooth = (a, b, x) => {
-    const n = clamp((x - a) / (b - a));
-    return n * n * (3 - 2 * n);
-  };
-  let enabled = false;
-  let offset = 0;
-  let distance = 1;
-  let progress = 0;
-  let manual = null;
-  let current = 0;
-  let frame = 0;
-  let lastTime = 0;
-
-  function layout(index) {
-    const name = modes[index].dataset.mode;
-    if (demo.dataset.layout === name) return;
-    demo.dataset.layout = name;
-    modes.forEach((option, i) => option.setAttribute('aria-pressed', String(i === index)));
+const rail = one('.rail');
+const islands = all('.island');
+function replay() {
+  rail.classList.remove('replay');
+  void rail.offsetWidth;
+  islands.forEach((el,i) => el.style.setProperty('--delay', Math.abs(i - 3) * 38 + 'ms'));
+  rail.classList.add('replay');
+}
+one('.rerun').onclick = replay;
+replay();
+const fly = one('.fly');
+const preview = one('img',fly);
+const views = all('[data-view]');
+views.forEach(button => button.onclick = () => {
+  const name = button.dataset.view;
+  const tokens = name === 'usage';
+  views.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
+  one('.usage').hidden = !tokens;
+  fly.hidden = tokens;
+  const title = button.getAttribute('aria-label');
+  one('#selected').textContent = 'Previewing ' + title;
+  if (!tokens) {
+    preview.alt = title;
+    preview.src = pathFor(name);
+    if (!reduced.matches) preview.animate([{opacity:0,transform:'translateY(18px) scale(.92)'},{opacity:1,transform:'none'}], {duration:320,easing:'cubic-bezier(.25,.85,.3,1.16)'});
   }
+  if (mobile.matches && one('.showcase').getBoundingClientRect().top < header.offsetHeight)
+    one('.showcase').scrollIntoView({block:'center'});
+});
 
-  function drawBar(value) {
-    // The active surface flows from a single rail into three groups, then individual tiles.
-    const dock = Math.max(0, 1 - value);
-    const tiles = Math.max(0, value - 1);
-    const split = 1 - dock - tiles;
-    demo.style.setProperty('--dock', dock);
-    demo.style.setProperty('--split', split);
-    demo.style.setProperty('--tiles', tiles);
-    widgets.inert = window.innerWidth <= 565 && split < .35;
-    layout(Math.round(value));
-  }
+const modal = one('dialog');
+function enlarge(url, title) {
+  one('img',modal).src = url;
+  one('img',modal).alt = title;
+  one('p',modal).textContent = title;
+  modal.showModal();
+}
+fly.onclick = () => enlarge(preview.src, preview.alt);
+all('a.zoom').forEach(link => link.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || !modal.showModal) return;
+  event.preventDefault();
+  enlarge(link.href, one('img',link)?.alt || link.textContent.trim());
+});
+one('button',modal).onclick = () => modal.close();
+modal.onclick = event => { if (event.target === modal) modal.close(); };
 
-  // Focus the real controls in the public screenshots without altering their values.
-  function frameCapture(image, index, p) {
-    const view = image.parentElement.style;
-    if (index === 0) {
-      // Frame the Layout pane and call out the CPU / RAM stack.
-      const focus = smooth(.29, .57, p);
-      image.style.transform = 'translate(' + (-34 * focus) + '%, ' + (-8.6 * focus) +
-        '%) scale(' + (1 + .34 * focus) + ')';
-      view.setProperty('--highlight', smooth(.54, .63, p) * (1 - smooth(.76, .88, p)));
-    } else if (index === 1) {
-      // Move the focus from Wi-Fi to brightness, keeping the whole flyout visible.
-      view.setProperty('--slider', smooth(1.3, 1.53, p));
-      view.setProperty('--highlight', smooth(1.14, 1.25, p) * (1 - smooth(1.67, 1.79, p)));
-    } else {
-      // Pan down the tall accounts panel, then pull back to show the whole screenshot.
-      const fraction = smooth(2.23, 2.61, p);
-      view.setProperty('--detail', 1 - smooth(2.61, 2.83, p));
-      image.style.transform = 'translateY(' + (-fraction * 100) + '%)';
-      image.style.top = (fraction * 100) + '%';
-    }
-  }
-
-  function drawStory(p) {
-    const depart = smooth(0, .17, p);
-    const lift = depart * 70;
-    const head = Math.min(offset, Math.max(0, scrollY));
-    landscape.style.setProperty('--header-y', head + 'px');
-    intro.style.clipPath = lift ? 'inset(' + lift + '% 0 0)' : 'none';
-    intro.style.transform = 'translateY(' + (-lift) + '%)';
-    intro.style.opacity = 1 - smooth(.035, .166, p);
-    intro.inert = cue.inert = p > .122;
-    landscape.style.setProperty('--guide', 1 - smooth(0, .09, p));
-    landscape.style.setProperty('--scenery', smooth(.015, .25, p));
-    landscape.style.setProperty('--travel', p / 3);
-    scenes.forEach(({ item, art, image }, i) => {
-      const first = i === 0;
-      const last = i === 2;
-      const enter = first ? smooth(.016, .29, p) : smooth(i - .19, i + .14, p);
-      const leave = last ? 0 : smooth(i + .78, i + 1.11, p);
-      const visibility = enter * (1 - leave);
-      item.inert = p < (first ? .14 : i - .04) || (!last && p >= i + .96);
-      item.style.visibility = visibility === 0 ? 'hidden' : 'visible';
-      if (!visibility) return;
-
-      // The incoming panel unfolds from the taskbar while the previous one recedes.
-      const above = 1 - enter;
-      const y = travel * (above - (phone ? .16 : .28) * leave);
-      const x = (phone ? 0 : 12) * (above - leave);
-      const scale = 1 - .68 * above - .27 * leave;
-      art.style.opacity = Math.min(1, enter * 2.4) * (1 - smooth(.38, 1, leave));
-      art.style.transform = 'translate(' + x + '%, ' + y + 'px) perspective(800px) rotateX(' +
-        (above * 31 - leave * 17) + 'deg) scale(' + scale + ')';
-      frameCapture(image, i, p);
-    });
-  }
-
-  function render(now) {
-    frame = 0;
-    if (!enabled) return;
-    const target = clamp((scrollY - offset) / distance) * 3;
-    if (target > .005) manual = null;
-    // Dampen discrete mouse-wheel steps without changing the browser's scroll position.
-    const dt = Math.min(36, Math.max(1, now - lastTime));
-    lastTime = now;
-    const blend = 1 - Math.exp(-dt / 55);
-    progress += (target - progress) * blend;
-    if (Math.abs(target - progress) < .0005) progress = target;
-    const desired = manual ?? (smooth(.75, 1.25, progress) + smooth(1.75, 2.25, progress));
-    current += (desired - current) * (1 - Math.exp(-dt / (manual === null ? 40 : 95)));
-    if (Math.abs(desired - current) < .001) current = desired;
-    drawStory(progress);
-    drawBar(current);
-    if (target !== progress || desired !== current) frame = requestAnimationFrame(render);
-    else lastTime = 0;
-  }
-
-  function schedule() {
-    if (enabled && !frame) {
-      lastTime = performance.now() - 16;
-      frame = requestAnimationFrame(render);
-    }
-  }
-
-  function measure() {
-    if (!enabled) return;
-    const height = landscape.offsetHeight;
-    offset = Math.max(0, height - window.innerHeight);
-    distance = tour.offsetHeight - height;
-    landscape.style.setProperty('--offset', offset + 'px');
-    landscape.style.setProperty('--foot', height - demo.offsetTop - bar.offsetTop + 22 + 'px');
-    phone = innerWidth <= 760;
-    const art = scenes[0].art;
-    travel = demo.offsetTop + bar.offsetTop + bar.offsetHeight / 2 -
-      (features.offsetTop + art.offsetTop + art.offsetHeight / 2);
-    start.style.top = (offset + distance * stops[0] / 3 + 32) + 'px';
-    schedule();
-  }
-
-  function configureTour() {
-    // Short landscape screens, large zoom, and reduced motion keep the linear page.
-    const possible = motion.matches && innerHeight >= 600 && innerWidth >= 320 &&
-      CSS.supports('position', 'sticky') && CSS.supports('height', '100svh') &&
-      CSS.supports('width', '1cqw');
-    if (enabled === possible) return measure();
-    enabled = possible;
-    tour.classList.toggle('touring', enabled);
-    cue.hidden = !enabled;
-    if (enabled) {
-      features.removeAttribute('id');
-      start.id = 'features';
-      tour.append(start);
-      landscape.insertBefore(features, demo);
-      measure();
-      progress = clamp((scrollY - offset) / distance) * 3;
-    } else {
-      start.remove();
-      features.id = 'features';
-      tour.append(features);
-      intro.inert = widgets.inert = false;
-      intro.style.removeProperty('opacity');
-      intro.style.removeProperty('transform');
-      intro.style.removeProperty('clip-path');
-      for (const { item } of scenes) {
-        item.inert = false;
-        item.style.removeProperty('visibility');
-      }
-      manual = null;
-      progress = current = 0;
-      layout(0);
-    }
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!enabled) return;
-    if (active && !document.querySelector('dialog[open]')) closePreview(false);
-    schedule();
-  }, { passive: true });
-  window.addEventListener('resize', configureTour);
-  motion.addEventListener('change', configureTour);
-  configureTour();
-  document.fonts.ready.then(measure);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(landscape);
-
-  modes.forEach((mode, i) => {
-    mode.addEventListener('click', () => {
-      closePreview(false);
-      if (!enabled) return layout(i);
-      if (progress > .005 || scrollY > offset + 1) {
-        window.scrollTo({ top: offset + distance * stops[i] / 3, behavior: 'smooth' });
-      } else {
-        manual = i;
-        schedule();
-      }
-    });
+// Select a chapter by its distance from the viewport center, in either direction.
+const chapters = all('article');
+const buttons = all('.steps button');
+const scene = one('.scene');
+const wall = one('.wall');
+const canvas = one('.canvas');
+const progress = one('.progress');
+const hero = one('.hero');
+let active = -1;
+buttons.forEach((button,i) => button.onclick = () => chapters[i].scrollIntoView({block:'center'}));
+function chapter(i) {
+  if (active === i) return;
+  active = i;
+  const data = chapters[i].dataset;
+  buttons.forEach((button, j) => button.setAttribute('aria-current', String(i === j)));
+  const img = new Image();
+  img.src = pathFor(data.shot);
+  img.alt = data.caption;
+  img.decode().catch(() => {}).then(() => {
+    if (active !== i) return;
+    scene.href = img.src;
+    one('img',scene).replaceWith(img);
   });
-
-  function positionPreview() {
-    if (!active) return;
-    if (!active.offsetWidth) return closePreview(false);
-    const bounds = demo.getBoundingClientRect();
-    const target = active.getBoundingClientRect();
-    const middle = target.left + target.width / 2 - bounds.left;
-    popup.style.left = Math.max(0, Math.min(bounds.width - popup.offsetWidth, middle - popup.offsetWidth / 2)) + 'px';
+  canvas.style.backgroundPosition = [77,92,68,85][i] + '% 50%';
+}
+let queued = false;
+function update() {
+  queued = false;
+  const y = window.scrollY;
+  const h = innerHeight;
+  const distance = document.documentElement.scrollHeight - h;
+  const heroHeight = hero.offsetHeight;
+  const center = (h + header.offsetHeight) / 2;
+  const positions = chapters.map(el => el.getBoundingClientRect());
+  header.classList.toggle('scrolled', y > 12);
+  progress.style.transform = 'scaleX(' + clamp(y / Math.max(distance,1)) + ')';
+  const r = reduced.matches ? 0 : clamp(y / heroHeight);
+  wall.style.transform = 'translateY(' + r * 18 + '%) scale(' + (1+r*.16) + ')';
+  rail.style.transform = 'translateY(' + r * (mobile.matches ? -10 : -36) + 'px) scale(' + (1-r*.075) + ')';
+  if (!mobile.matches) {
+    const distances = positions.map(p => Math.abs(p.top + p.height / 2 - center));
+    chapter(distances.indexOf(Math.min(...distances)));
+    const pos = positions[active];
+    const phase = reduced.matches ? 0 : Math.min(1,Math.max(-1,(pos.top + pos.height / 2 - center) / pos.height));
+    scene.style.transform = 'translateY(' + phase * 32 + 'px) scale(' + (1-Math.abs(phase)*.09) + ')';
   }
-
-  function element(tag, text, parent = body) {
-    const el = document.createElement(tag);
-    el.textContent = text;
-    parent.append(el);
-    return el;
-  }
-
-  function calendar() {
-    const today = new Date();
-    title.textContent = today.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-    const year = today.getFullYear();
-    const month = today.getMonth();
-    const first = new Date(year, month, 1).getDay();
-    const last = new Date(year, month + 1, 0).getDate();
-    const grid = element('div', '');
-    grid.className = 'month';
-    for (const day of ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']) element('b', day, grid);
-    for (let i = 1; i <= last; i++) {
-      const cell = element(i === today.getDate() ? 'strong' : 'span', i, grid);
-      if (i === 1) cell.style.gridColumn = String(first + 1);
-      if (i === today.getDate()) cell.setAttribute('aria-current', 'date');
+}
+function schedule() {
+  if (!queued) requestAnimationFrame(update);
+  queued = true;
+}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+reduced.addEventListener('change',schedule);
+document.addEventListener('toggle',schedule,true);
+window.addEventListener('load',schedule);
+update();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('seen');
+      observer.unobserve(entry.target);
     }
-  }
-
-  function pins() {
-    title.textContent = active.getAttribute('aria-label');
-    const group = active.parentElement;
-    const status = element('p', '');
-    status.setAttribute('aria-live', 'polite');
-    const controls = element('div', '');
-    controls.className = 'move';
-    const left = element('button', '← Move left', controls);
-    const right = element('button', 'Move right →', controls);
-    function refresh() {
-      const buttons = [...group.querySelectorAll('[data-panel="pin"]')];
-      const index = buttons.indexOf(active);
-      left.disabled = index === 0;
-      right.disabled = index === buttons.length - 1;
-      status.textContent = 'Pinned app ' + (index + 1) + ' of ' + buttons.length + ' in this preview';
-      if (document.activeElement === document.body) closeButton.focus({ preventScroll: true });
-      positionPreview();
-    }
-    function swap(first, second) {
-      // Start from the current visual positions even if the last move is in flight.
-      const pair = [first, second];
-      const start = pair.map(pin => pin.getBoundingClientRect().left);
-      for (const pin of pair) pin.getAnimations().forEach(effect => {
-        if (effect.id === 'reorder') effect.cancel();
-      });
-      group.insertBefore(second, first);
-      refresh();
-      pair.forEach((pin, index) => {
-        const dx = start[index] - pin.getBoundingClientRect().left;
-        animate(pin, [
-          { transform: 'translateX(' + dx + 'px)' },
-          { transform: 'translate(' + dx * .42 + 'px,' + (pin === active ? -6 : 4) + 'px)', offset: .5 },
-          { transform: 'none' }
-        ], { id: 'reorder', duration: 410 });
-      });
-    }
-    left.addEventListener('click', () => swap(active.previousElementSibling, active));
-    right.addEventListener('click', () => swap(active, active.nextElementSibling));
-    refresh();
-  }
-
-  function openPreview(trigger) {
-    if (active === trigger) return closePreview();
-    closePreview(false);
-    active = trigger;
-    active.setAttribute('aria-expanded', 'true');
-    body.replaceChildren();
-    const panel = trigger.dataset.panel;
-    if (panel === 'pin') {
-      pins();
-    } else if (panel === 'forecast') {
-      title.textContent = 'Weather preview';
-      for (const [day, weather, temp] of [['Today', 'Partly cloudy', '22°C'], ['Tomorrow', 'Sunny', '24°C'], ['In two days', 'Light rain', '20°C']]) {
-        const row = element('div', '');
-        row.className = 'forecast';
-        for (const value of [day, weather, temp]) element('span', value, row);
-      }
-      element('p', 'Sample forecast');
-    } else if (panel === 'calendar') {
-      calendar();
-    } else {
-      title.textContent = { start: 'Start menu', cpu: 'Processor', quick: 'Quick controls' }[panel] + ' screenshot';
-      const image = element('img', '');
-      image.alt = document.querySelector('.stage [data-view="' + panel + '"] img').alt;
-      image.src = 'images/' + panel + '.png';
-    }
-    popup.hidden = false;
-    positionPreview();
-    closeButton.focus({ preventScroll: true });
-    if (popup.getBoundingClientRect().top < 0) popup.scrollIntoView({ block: 'center' });
-  }
-
-  for (const trigger of demo.querySelectorAll('[data-panel]')) {
-    trigger.setAttribute('aria-haspopup', 'dialog');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.addEventListener('click', () => openPreview(trigger));
-  }
-  closeButton.addEventListener('click', () => closePreview());
-  for (const eventName of ['click', 'focusin']) {
-    document.addEventListener(eventName, event => {
-      if (active && !popup.contains(event.target) && !active.contains(event.target)) closePreview(false);
-    });
-  }
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (menuOpen()) {
-      setMenu(false);
-      menu.focus();
-    }
-    closePreview();
+  }, {rootMargin:'0px 0px -4%'});
+  all('article, .collection .wrap, .setup>div, .setup li, .stable, .questions').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
   });
-  window.addEventListener('resize', positionPreview);
-
-  const time = document.querySelector('#time');
-  const date = document.querySelector('#date');
-  function tick() {
-    const now = new Date();
-    time.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-    date.textContent = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-    setTimeout(tick, 60000 - (now.getTime() % 60000));
-  }
-  tick();
-
-  const player = demo.querySelector('audio');
-  const media = demo.querySelector('.music');
-  function updatePlayer() {
-    media.setAttribute('aria-pressed', String(!player.paused));
-    media.title = (player.paused ? 'Play' : 'Pause') + ' Evening Light audio preview';
-  }
-  player.addEventListener('play', updatePlayer);
-  player.addEventListener('pause', updatePlayer);
-  media.addEventListener('click', async () => {
-    if (!player.paused) return player.pause();
-    try {
-      await player.play();
-    } catch {
-      media.querySelector('small').textContent = 'Audio unavailable';
-      updatePlayer();
-    }
-  });
-  window.matchMedia('(max-width: 760px)').addEventListener('change', () => {
-    player.pause();
-    setMenu(false);
-  });
-})();
+  document.body.classList.add('ready');
+}

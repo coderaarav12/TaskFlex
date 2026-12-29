@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx=".78" cy=".53" r=".66">
+      <stop stop-color="#5d4bba"/><stop offset=".5" stop-color="#222155"/><stop offset="1" stop-color="#090a14"/>
+    </radialGradient>
+    <linearGradient id="veil" x1=".1" y1=".5" x2="1" y2=".7">
+      <stop stop-color="#6954ee" stop-opacity="0"/><stop offset=".63" stop-color="#6e61ed"/><stop offset=".85" stop-color="#afa8ff"/><stop offset="1" stop-color="#368af8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".8" y1=".9" x2=".38" y2=".16">
+      <stop stop-color="#090a16"/><stop offset=".32" stop-color="#121444"/><stop offset=".53" stop-color="#4a41cb"/><stop offset=".66" stop-color="#a592fa"/><stop offset=".74" stop-color="#f5c3ff"/><stop offset=".8" stop-color="#925ee8"/><stop offset="1" stop-color="#1b1157"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".35" y1=".4" x2=".92" y2=".68">
+      <stop stop-color="#222055"/><stop offset=".33" stop-color="#5041d0"/><stop offset=".65" stop-color="#8d9bff"/><stop offset="1" stop-color="#171968"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".29" y1=".25" x2=".8" y2=".72">
+      <stop stop-color="#deb0ff"/><stop offset=".15" stop-color="#826df8"/><stop offset=".38" stop-color="#403abb"/><stop offset=".49" stop-color="#252870"/><stop offset=".91" stop-color="#101327"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop stop-color="#090a14"/><stop offset=".23" stop-color="#090a14" stop-opacity=".95"/><stop offset=".56" stop-color="#0a0a18" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#080911" stop-opacity=".7"/><stop offset=".25" stop-color="#080911" stop-opacity="0"/><stop offset=".7" stop-color="#080911" stop-opacity="0"/><stop offset="1" stop-color="#080911"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v960H0z"/>
+  <path fill="url(#veil)" opacity=".53" d="M100 780C1100 880 752 200 1470 182Q1600 180 1750-60V960H0Z"/>
+  <path fill="url(#fold)" d="M0 740C965 1050 837 216 1365 241Q1570 245 1660 12V960H0Z"/>
+  <path fill="url(#edge)" d="M90 833C860 904 737 580 1292 364Q1470 295 1676 135V960H0Z"/>
+  <path fill="url(#silk)" d="M0 720C590 984 852 619 1265 459Q1450 392 1675 110V960H0Z"/>
+  <path fill="url(#fold)" d="M0 780C940 600 1134 812 1610 246V960H0Z"/>
+  <path fill="url(#silk)" d="M0 770C715 548 1257 897 1620 298V960H0Z"/>
+  <path fill="url(#edge)" d="M0 798C698 452 1087 973 1685 442V960H0Z"/>
+  <path fill="url(#silk)" d="M0 786C785 492 1082 1000 1685 476V960H0Z"/>
+  <path fill="url(#light)" d="M0 0h1600v960H0z"/>
+  <path fill="url(#shade)" d="M0 0h1600v960H0z"/>
+</svg>

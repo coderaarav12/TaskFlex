@@ -4,13 +4,17 @@
 
 <p align="center">A customizable taskbar for Windows 11 that puts your apps, live widgets and quick controls in one place.</p>
 
-<p align="center"><a href="https://taskflex.pages.dev/">TaskFlex website</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/latest">Download for Windows</a> · <a href="https://coderaarav12.github.io/TaskFlex/">GitHub Pages mirror</a> · <a href="#getting-started">Getting started</a> · <a href="#license">License</a></p>
+<p align="center"><a href="https://taskflex.pages.dev/">TaskFlex website</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/latest">Download for Windows</a> · <a href="https://coderaarav12.github.io/TaskFlex/">GitHub Pages mirror</a> · <a href="#getting-started">Getting started</a> · <a href="#license-for-taskflex-101">License</a></p>
 
-[![Try the TaskFlex desktop preview with weather, music and system widgets](images/preview.jpg)](https://taskflex.pages.dev/)
+[![TaskFlex 1.1.0 browser preview with a floating bar and a sample token chart](images/preview/social.png)](https://taskflex.pages.dev/)
 
-[Scroll through the interactive preview](https://taskflex.pages.dev/#features) to see the taskbar change from Dock to Split to Tiles. Scroll back to reverse the tour, or select a layout below the bar. Select a pinned app to move it left or right. The preview uses sample data and leaves your Windows settings untouched.
+## Preview TaskFlex 1.1.0
 
-## What you can do
+[Explore the preview](https://taskflex.pages.dev/#features) or [view the Settings gallery](https://taskflex.pages.dev/#screenshots). Try the floating taskbar, switch between sample accounts under **Plan limits**, and scroll through Start, Home and the welcome guide. The preview uses example data in your browser and leaves Windows untouched.
+
+**1.0.1 remains the current public release.** The 1.1.0 build is private. The installer, update channel and instructions below apply to 1.0.1.
+
+## What you can do in 1.0.1
 
 - **Dock or float.** Reserve space along the top or bottom of your screen, or float the bar over your desktop with optional auto-hide.
 - **Stack widgets.** Drag one widget onto another to rotate them vertically in a single slot. Hover to pause.
@@ -19,9 +23,9 @@
 - **Compare account limits.** The ChatGPT Usage widget shows remaining Codex limits and reset times for multiple signed-in accounts. Choose a compact summary or an account strip.
 - **Set the finish.** Choose a light or dark theme and adjust the taskbar material and transparency separately from flyouts.
 
-## Screenshots
+## Screenshots of 1.0.1
 
-[Browse the screenshot gallery](https://taskflex.pages.dev/#screenshots) or open an image below. These captures use a demonstration layout. The accounts and media are examples.
+Select an image below to see it at full size. These captures use a demonstration layout. The accounts and media are examples.
 
 ![Floating TaskFlex taskbar with app shortcuts, sample account meters and live widgets](images/taskbar.png)
 
@@ -62,10 +66,10 @@ Open **About TaskFlex** to check for updates. When automatic checks are enabled,
 
 Settings are saved locally. Account and widget integrations depend on the providers you choose. Online widgets contact their providers, and update checks contact GitHub. Disconnect private accounts before sharing your Windows profile. Keep account emails, tokens, personal files and unredacted screenshots out of public issues.
 
-## License
+## License for TaskFlex 1.0.1
 
 Copyright © 2026 TaskFlex contributors. All rights reserved.
 
 TaskFlex is proprietary software licensed for personal, noncommercial use. See the [license terms](LICENSE.txt) for limits on copying, modification and redistribution. Separate terms apply to [third-party components](THIRD-PARTY-NOTICES.txt) and the [bundled Python runtime and dependencies](RUNTIME-LICENSES.txt). Product names and trademarks belong to their respective owners.
 
-The website uses [Inter](fonts/inter-license.txt), [Instrument Serif](fonts/instrument-serif-license.txt) and [Caveat](fonts/caveat-license.txt) under the SIL Open Font License.
+The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt) under the SIL Open Font License.
