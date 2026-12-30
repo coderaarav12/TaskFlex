@@ -6,13 +6,13 @@
 
 <p align="center"><a href="https://taskflex.pages.dev/">TaskFlex website</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/latest">Download for Windows</a> · <a href="https://coderaarav12.github.io/TaskFlex/">GitHub Pages mirror</a> · <a href="#getting-started">Getting started</a> · <a href="#license-for-taskflex-101">License</a></p>
 
-[![TaskFlex 1.1.0 browser preview with a floating bar and a sample token chart](images/preview/social.png)](https://taskflex.pages.dev/)
+[![TaskFlex 1.1.0 with a floating bar and a sample token chart](images/preview/social.png)](https://taskflex.pages.dev/)
 
-## Preview TaskFlex 1.1.0
+## TaskFlex 1.1.0 · Latest build
 
-[Explore the preview](https://taskflex.pages.dev/#features) or [view the Settings gallery](https://taskflex.pages.dev/#screenshots). Try the floating taskbar, switch between sample accounts under **Plan limits**, and scroll through Start, Home and the welcome guide. The preview uses example data in your browser and leaves Windows untouched.
+[Try the interactive desktop](https://taskflex.pages.dev/) or [open the Settings gallery](https://taskflex.pages.dev/#screenshots). Switch wallpapers below the widget, open Start, explore Focus or compare sample accounts under **Plan limits**. The tour runs in your browser and leaves Windows untouched.
 
-**1.0.1 remains the current public release.** The 1.1.0 build is private. The installer, update channel and instructions below apply to 1.0.1.
+The latest build adds [live wallpaper controls](https://taskflex.pages.dev/#wallpapers) for Lively Wallpaper, a first-run guide and a new Setup window. **1.0.1 is the current public download.** The installer and update instructions below apply to 1.0.1.
 
 ## What you can do in 1.0.1
 

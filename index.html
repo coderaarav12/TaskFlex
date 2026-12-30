@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TaskFlex for Windows 11 · Explore the 1.1.0 preview</title>
-  <meta name="description" content="Explore the new floating TaskFlex taskbar in your browser. Try widgets, Start and quick controls, or download TaskFlex 1.0.1 for Windows 11.">
+  <title>TaskFlex 1.1.0 · A floating taskbar for Windows 11</title>
+  <meta name="description" content="Explore TaskFlex 1.1.0 for Windows 11. Try a floating glass taskbar, moving wallpapers, a new Start menu and AI usage widgets in your browser.">
   <meta name="theme-color" content="#080911">
   <link rel="canonical" href="https://taskflex.pages.dev/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TaskFlex for Windows 11">
-  <meta property="og:description" content="Take a hands-on tour of the TaskFlex 1.1.0 preview. Download the current 1.0.1 release for Windows 11.">
+  <meta property="og:title" content="TaskFlex 1.1.0 for Windows 11">
+  <meta property="og:description" content="Try the new Start menu, live wallpapers and AI token widgets in an interactive desktop tour.">
   <meta property="og:url" content="https://taskflex.pages.dev/">
   <meta property="og:image" content="https://taskflex.pages.dev/images/preview/social.png">
-  <meta property="og:image:alt" content="TaskFlex 1.1.0 website preview with floating widgets and an AI token chart.">
+  <meta property="og:image:alt" content="TaskFlex 1.1.0 with floating widgets and an AI token chart.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/taskflex.png">
   <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/instrument-serif.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=110">
-  <script src="preview.js?v=110" defer></script>
+  <link rel="stylesheet" href="styles.css?v=110.4">
+  <script src="preview.js?v=110.3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -77,11 +77,11 @@
     <div class="wrap inner">
       <a class="brand" href="#top"><img src="images/taskflex.png" width="36" height="36" alt="">TaskFlex</a>
       <nav id="navigation" aria-label="Main">
-        <a href="#features">Tour</a><a href="#screenshots">Gallery</a><a href="#setup">Setup</a><a href="#faq">FAQ</a>
+        <a href="#features">Tour</a><a href="#wallpapers">Wallpapers</a><a href="#screenshots">Settings</a><a href="#faq">FAQ</a>
       </nav>
       <div class="right">
         <a class="source" aria-label="TaskFlex on GitHub" href="https://github.com/coderaarav12/TaskFlex"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
-        <a class="btn small" href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.0.1/TaskFlexSetup-1.0.1.exe"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Download 1.0.1</a>
+        <a class="btn small" href="#setup"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Downloads</a>
         <button class="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
@@ -89,19 +89,20 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <div class="wall" aria-hidden="true"></div>
+      <div class="wall" aria-hidden="true"><div class="horizon dusk"></div><div class="horizon alpine"></div><div class="horizon aurora"></div></div>
       <div class="wrap first">
         <div class="opening">
           <div class="intro">
-            <a class="tag" href="#features"><span></span> TaskFlex 1.1.0 preview <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+            <a class="tag" href="#features"><span></span> TaskFlex 1.1.0 &nbsp;·&nbsp; Latest build <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
             <h1 id="headline">Make Windows<br><em>feel like yours.</em></h1>
-            <p>A floating taskbar for Windows 11. Keep your apps, live widgets and quick controls right where you want them.</p>
+            <p>A glass taskbar for Windows 11. Float it over a live wallpaper, pin your widgets and keep open apps in reach.</p>
             <div class="actions">
               <a class="btn primary" href="#features">Take the tour <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="textlink" href="#setup">Get version 1.0.1 <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+              <a class="textlink" href="#wallpapers">Live wallpapers <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
             </div>
           </div>
-          <div class="showcase" aria-label="Interactive widget preview">
+          <div class="demo">
+          <div class="showcase" aria-label="Interactive widgets">
             <div class="usage glass">
               <div class="panel-head"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> AI token usage <span>Sample data</span></div>
               <div class="segments" role="group" aria-label="Usage view">
@@ -120,12 +121,22 @@
                 <div class="meters" aria-live="polite"></div>
               </div>
             </div>
-            <button class="fly" hidden aria-label="Enlarge preview"><img alt=""></button>
+            <button class="fly" hidden aria-label="Enlarge screenshot"><img alt=""></button>
             <span class="sr" id="selected" aria-live="polite"></span>
+          </div>
+          <div class="backdrops" id="backgrounds" role="group" aria-label="Try a wallpaper">
+            <span>Wallpaper</span>
+            <button class="swatch dusk" aria-label="Dusk wallpaper" title="Dusk" aria-pressed="true"></button>
+            <button class="swatch alpine" aria-label="Alpine wallpaper" title="Alpine" aria-pressed="false"></button>
+            <button class="swatch aurora" aria-label="Aurora wallpaper" title="Aurora" aria-pressed="false"></button>
+            <button class="motion" aria-label="Pause wallpaper" title="Pause wallpaper">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+            </button>
+          </div>
           </div>
         </div>
         <div class="desk">
-          <div class="rail" role="group" aria-label="Try the preview taskbar">
+          <div class="rail" role="group" aria-label="Try the TaskFlex taskbar">
             <div class="cluster">
               <button class="island ai" data-view="usage" aria-label="AI token usage" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> AI 68.4K</button>
               <button class="island processor" data-view="library" aria-label="Widget library"><svg class="icon" aria-hidden="true"><use href="#cpu"/></svg> 41%
@@ -146,31 +157,38 @@
         </div>
       </div>
     </section>
-    <section id="features" class="story wrap" aria-label="Tour of the 1.1.0 preview">
+    <section id="features" class="story wrap" aria-label="TaskFlex 1.1.0 tour">
       <div class="chapters">
         <article data-shot="start" data-caption="Start menu">
-          <span class="label">01 / 04 &nbsp; · &nbsp; 1.1.0 preview</span>
+          <span class="label">01 / 05 &nbsp; · &nbsp; Start</span>
           <h2>More room for <em>open apps.</em></h2>
           <p>Keep running apps on the bar. Tuck the rest into More apps, then open Start for pinned shortcuts, widgets and search. Start stays above a bottom taskbar.</p>
           <a class="textlink zoom" href="images/preview/apps.png">See More apps <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
           <a class="zoom compact" href="images/preview/start.png"><img loading="lazy" src="images/preview/start.png" alt="Start menu"></a>
         </article>
         <article data-shot="home" data-caption="Home and background apps">
-          <span class="label">02 / 04 &nbsp; · &nbsp; Home</span>
+          <span class="label">02 / 05 &nbsp; · &nbsp; Home</span>
           <h2>One click to <em>focus.</em></h2>
           <p>Click the greeting to find background apps, start a focus session or check your calendar. Use the Windows key for Start and Alt + Tab for the window switcher.</p>
           <a class="textlink zoom" href="images/preview/quick.png">See Quick Settings <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
           <a class="zoom compact" href="images/preview/home.png"><img loading="lazy" src="images/preview/home.png" alt="Home and background apps"></a>
         </article>
         <article data-shot="limits" data-caption="AI token usage and account limits">
-          <span class="label">03 / 04 &nbsp; · &nbsp; Widgets</span>
+          <span class="label">03 / 05 &nbsp; · &nbsp; Widgets</span>
           <h2>Know what’s <em>left.</em></h2>
           <p>Compare local token activity across Codex, Claude Code and Pi. Switch to Plan limits for each connected Codex account’s remaining allowance and reset times.</p>
           <a class="textlink zoom" href="images/preview/library.png">Open the widget library <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
           <a class="zoom compact" href="images/preview/limits.png"><img loading="lazy" src="images/preview/limits.png" alt="AI token usage and account limits"></a>
         </article>
+        <article id="wallpapers" data-shot="wallpapers" data-caption="Live wallpapers in TaskFlex Settings">
+          <span class="label">04 / 05 &nbsp; · &nbsp; Live wallpapers</span>
+          <h2>Glass that <em>moves with you.</em></h2>
+          <p>Choose a local video, pick a monitor and turn on Keep glass in motion. TaskFlex 1.1.0 sends playback controls to Lively Wallpaper, a separate app for Windows.</p>
+          <a class="textlink try-wall" href="#top">Try a different wallpaper <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="zoom compact" href="images/preview/wallpapers.png"><img loading="lazy" src="images/preview/wallpapers.png" alt="Live wallpapers in TaskFlex Settings"></a>
+        </article>
         <article data-shot="welcome" data-caption="Welcome to TaskFlex">
-          <span class="label">04 / 04 &nbsp; · &nbsp; First launch</span>
+          <span class="label">05 / 05 &nbsp; · &nbsp; First launch</span>
           <h2>Yours from <em>day one.</em></h2>
           <p>The new welcome guide helps you pick widgets, a theme and a place for the bar. Float it with a gentle bounce or dock it to an edge. Replay the guide in About TaskFlex.</p>
           <a class="textlink zoom" href="images/preview/widgets.png">See widget choices <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></a>
@@ -181,28 +199,31 @@
         <div class="canvas">
           <a href="images/preview/start.png" class="zoom scene"><img src="images/preview/start.png" alt="Start menu"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a>
           <div class="steps" aria-label="Tour sections" role="group">
-            <button aria-label="Start menu"></button><button aria-label="Home and background apps"></button><button aria-label="AI token usage and account limits"></button><button aria-label="Welcome to TaskFlex"></button>
+            <button aria-label="Start menu"></button><button aria-label="Home and background apps"></button><button aria-label="AI token usage and account limits"></button><button aria-label="Live wallpapers"></button><button aria-label="Welcome to TaskFlex"></button>
           </div>
         </div>
       </div>
     </section>
     <section id="screenshots" class="collection">
       <div class="wrap">
-        <span class="label">Settings gallery &nbsp; · &nbsp; 1.1.0 preview</span>
+        <span class="label">Settings gallery &nbsp; · &nbsp; TaskFlex 1.1.0</span>
         <h2>Fine-tune <em>the details.</em></h2>
         <div class="gallery">
           <a href="images/preview/glass.png" class="zoom"><div><img loading="lazy" src="images/preview/glass.png" alt="Glass, transparency and tint in Appearance" width="1030" height="748"></div><strong>Glass and transparency <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></strong></a>
           <a href="images/preview/layout.png" class="zoom"><div><img loading="lazy" src="images/preview/layout.png" alt="Layout controls and reorder arrows" width="1030" height="748"></div><strong>Rearrange and stack <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></strong></a>
           <a href="images/preview/light.png" class="zoom"><div><img loading="lazy" src="images/preview/light.png" alt="Light theme in TaskFlex Settings" width="1030" height="748"></div><strong>Light theme <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></strong></a>
+          <a href="images/preview/wallpapers.png" class="zoom"><div><img loading="lazy" src="images/preview/wallpapers.png" alt="Lively Wallpaper controls for local videos and displays" width="1030" height="748"></div><strong>Live wallpapers <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></strong></a>
+          <a href="images/preview/hardware.png" class="zoom"><div><img loading="lazy" src="images/preview/hardware.png" alt="Hardware widgets for CPU and GPU temperatures, memory, power and fans" width="1030" height="748"></div><strong>Hardware widgets <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></strong></a>
+          <a href="images/preview/installer.png" class="zoom"><div><img loading="lazy" src="images/preview/installer.png" alt="TaskFlex 1.1.0 Setup with the new Start menu and taskbar" width="706" height="579"></div><strong>Inside Setup <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></strong></a>
         </div>
-        <p class="note">The tour uses sample data and screenshots from a private build. You can explore 1.1.0 here in your browser.</p>
+        <p class="note">These screenshots show TaskFlex 1.1.0 with sample data. Select any image to enlarge it.</p>
       </div>
     </section>
     <section id="setup" class="wrap setup">
       <div>
-        <span class="label">Current release &nbsp; · &nbsp; Windows 11 x64</span>
-        <h2>Get TaskFlex <em>1.0.1</em></h2>
-        <p>Free for personal use. This download includes the current stable design, shown below.</p>
+        <span class="label">Downloads &nbsp; · &nbsp; Windows 11 x64</span>
+        <h2>TaskFlex for <em>Windows.</em></h2>
+        <p>TaskFlex 1.1.0 is the latest build. Its installer isn’t public yet. The available download is version 1.0.1, shown below.</p>
         <a class="btn primary" href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.0.1/TaskFlexSetup-1.0.1.exe"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Download 1.0.1</a>
         <a class="textlink" href="https://github.com/coderaarav12/TaskFlex/releases/tag/v1.0.1">Release notes <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </div>
@@ -216,9 +237,10 @@
     <section id="faq" class="wrap questions">
       <h2>Common <em>questions.</em></h2>
       <div>
-        <details><summary>Can I install the 1.1.0 preview?</summary><p>It’s a browser preview of a private build. TaskFlex 1.0.1 is the current public download. Existing installations stay on the public release channel.</p></details>
+        <details><summary>Which version can I install?</summary><p>The interactive tour shows TaskFlex 1.1.0. The <a href="#setup">Windows installer</a> currently available is 1.0.1. You can check for published updates in About TaskFlex.</p></details>
+        <details><summary>How do live wallpapers work?</summary><p>On this page, pick a wallpaper below the widget and use the play or pause button. In TaskFlex 1.1.0, playback uses <a href="https://github.com/lively-community/lively">Lively Wallpaper</a>. Pause and Resume affect all displays. Choose a numbered monitor to remove its wallpaper.</p></details>
         <details><summary>What does the demo change on my PC?</summary><p>Nothing. Exploring this page uses sample apps and accounts. It doesn’t read your desktop, connect accounts or change Windows settings.</p></details>
-        <details><summary>What do the token counts mean?</summary><p>The preview widget adds input and output tokens recorded in local session logs, including cached input. These counts estimate local activity. Plan limits come separately from connected accounts.</p></details>
+        <details><summary>What do the token counts mean?</summary><p>The AI token widget adds input and output tokens recorded in local session logs, including cached input. These counts estimate local activity. Plan limits come separately from connected accounts.</p></details>
         <details><summary>How do I go back to the Windows taskbar?</summary><p>Open Settings, go to Startup and alerts, then choose Quit TaskFlex in 1.0.1. If you don’t want it to launch when you sign in, turn off Start with Windows in Settings.</p></details>
         <details><summary>Where can I find help?</summary><p>See the <a href="https://github.com/coderaarav12/TaskFlex#readme">setup guide</a> or <a href="https://github.com/coderaarav12/TaskFlex/issues">report an issue</a>. Remove private information from screenshots before sharing.</p></details>
       </div>
