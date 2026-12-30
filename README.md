@@ -4,16 +4,16 @@
 
 <p align="center">A floating taskbar for Windows 11 with a new Start menu, stackable widgets and a place for your open apps.</p>
 
-<p align="center"><a href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.0/TaskFlexSetup-1.1.0.exe"><strong>Download 1.1.0 for Windows x64</strong></a> · <a href="https://taskflex.pages.dev/">Interactive tour</a> · <a href="SCREENSHOTS.md">24 screenshots</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/tag/v1.1.0">Release notes</a></p>
+<p align="center"><a href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.1/TaskFlexSetup-1.1.1.exe"><strong>Download 1.1.1 for Windows x64</strong></a> · <a href="https://taskflex.pages.dev/">Interactive tour</a> · <a href="SCREENSHOTS.md">24 screenshots</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/tag/v1.1.1">Release notes</a></p>
 
 [![TaskFlex 1.1.0 with a floating taskbar and the AI usage widget](images/preview/social.png)](https://taskflex.pages.dev/)
 
 ## Getting started
 
-**Upgrading from 1.0.1?** The installer keeps your old settings and account files on disk. Version 1.1.0 opens with a fresh profile. Choose your layout again and reconnect your accounts.
+**Upgrading from 1.1.0?** Your current settings and accounts stay in place. The first launch shows **What’s new**. If you still have files from 1.0.1, choose **Settings → Accounts → Import previous accounts** to add missing connections. Use **About TaskFlex → Restore previous layout** to recover a previous layout. Some services may require signing in again.
 
-1. Quit TaskFlex if it’s running. Download and run **TaskFlexSetup-1.1.0.exe**. The companion `.sig` file is used by the 1.0.1 updater.
-2. Choose **Install TaskFlex**, open the app and follow the welcome guide. Replay it from **Settings → About TaskFlex**.
+1. Quit TaskFlex if it’s running. Download and run **TaskFlexSetup-1.1.1.exe**. The companion `.sig` file is used by the 1.0.1 updater.
+2. Choose **Install TaskFlex** and open the app. New users see the setup guide. You can reopen the guide and the changelog from **Settings → About TaskFlex**.
 3. Right-click the bar to open Settings. Adjust your layout, icon size, glass finish and keyboard shortcuts. Click the greeting for Focus and background apps.
 
 Choose **Quit** on the bar to restore the Windows taskbar. To try TaskFlex alongside the Windows taskbar, launch it with `--try`. Turn off **Start with Windows** under **Startup and alerts** to disable automatic startup. Visit [Releases](https://github.com/coderaarav12/TaskFlex/releases) for updates. This version does not check automatically.
@@ -22,10 +22,12 @@ Choose **Quit** on the bar to restore the Windows taskbar. To try TaskFlex along
 
 | Feature | What to try |
 | --- | --- |
-| Start and apps | Open Start above the bar. Keep running apps visible and find other pins in **More apps**. |
-| Widgets | Pin Focus, CPU, memory or weather. Rearrange or stack widgets in Layout. Hardware readings depend on device and driver support. |
-| Glass | Choose a finish and adjust the tint and transparency of the bar and panels separately. |
-| AI usage | View local activity for today and the past week. Switch connected Codex accounts in **Plan limits** to see reported windows and reset times. |
+| Start and apps | Right-click a Start icon and choose **Pin to taskbar** to keep the app visible when closed. |
+| Widgets | Drop one widget onto another to stack them. Drop between widgets to reorder. Separate stacks and adjust rotation in **Layout**. |
+| Appearance | Pick Glass, Transparent, Brushed metal or Solid. Expand **Customize** to adjust transparency and tint. |
+| Floating | Floating turns on automatic hiding. Move the pointer to the screen edge to show the bar. |
+| Notifications | Press **Win + N** or click the clock. TaskFlex can hide matching Windows banners when notification access is allowed. |
+| AI usage | View local activity for today and the past week. Scroll through connected accounts and reset times in **Plan limits**. |
 | Live wallpapers | Install [Lively Wallpaper](https://github.com/lively-community/lively/releases/latest) separately. Choose a video and monitor in **Settings → Live wallpapers**. Pause and resume affect all displays. |
 
 ![TaskFlex Settings showing appearance controls](images/preview/glass.png)
@@ -36,4 +38,4 @@ The usage widget reads local Codex, Claude Code and Pi session logs. Totals refl
 
 ## License and credits
 
-See the [license](notices/GPL-3.0.txt) and [credits and third-party notices](notices/TaskFlex-1.1.0.txt) included with TaskFlex 1.1.0. The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt). Screenshots use sample data.
+See the [license](notices/GPL-3.0.txt) and [credits and third-party notices](notices/TaskFlex-1.1.1.txt) included with TaskFlex 1.1.1. The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt). Screenshots show 1.1.0 with sample data.
