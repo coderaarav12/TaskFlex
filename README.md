@@ -10,13 +10,21 @@
 
 ## Getting started
 
-**Upgrading from 1.1.0?** Your current settings and accounts stay in place. The first launch shows **What’s new**. If you still have files from 1.0.1, choose **Settings → Accounts → Import previous accounts** to add missing connections. Use **About TaskFlex → Restore previous layout** to recover a previous layout. Some services may require signing in again.
+**Already using 1.1.0 or the original 1.1.1?** If **Settings → About TaskFlex** has no **Automatic updates** switch, quit TaskFlex and run the revised 1.1.1 installer once. Your current settings and accounts stay in place. Upgrading from 1.1.0 shows **What’s new** once.
 
-1. Quit TaskFlex if it’s running. Download and run **TaskFlexSetup-1.1.1.exe**. The companion `.sig` file is used by the 1.0.1 updater.
+If you still have files from 1.0.1, choose **Settings → Accounts → Import previous accounts** to add missing connections. Use **About TaskFlex → Restore previous layout** to recover a previous layout. Some services may require signing in again.
+
+1. Quit TaskFlex if it’s running. Download and run **TaskFlexSetup-1.1.1.exe**. TaskFlex uses the companion `.sig` file to verify automatic updates.
 2. Choose **Install TaskFlex** and open the app. New users see the setup guide. You can reopen the guide and the changelog from **Settings → About TaskFlex**.
 3. Right-click the bar to open Settings. Adjust your layout, icon size, glass finish and keyboard shortcuts. Click the greeting for Focus and background apps.
 
-Choose **Quit** on the bar to restore the Windows taskbar. To try TaskFlex alongside the Windows taskbar, launch it with `--try`. Turn off **Start with Windows** under **Startup and alerts** to disable automatic startup. Visit [Releases](https://github.com/coderaarav12/TaskFlex/releases) for updates. This version does not check automatically.
+Choose **Quit** on the bar to restore the Windows taskbar. To try TaskFlex alongside the Windows taskbar, launch it with `--try`. Turn off **Start with Windows** under **Startup and alerts** to disable automatic startup.
+
+### Automatic updates
+
+TaskFlex checks [GitHub Releases](https://github.com/coderaarav12/TaskFlex/releases) at startup and every six hours. Automatic updates are on by default. TaskFlex downloads and verifies signed releases, then installs and restarts when you’re idle with Settings closed. Your PC stays on.
+
+Open **Settings → About TaskFlex** to see your version and last check, turn automatic updates on or off, or select **Check for updates**. When a download is ready, **Install and restart** lets you update immediately.
 
 ## Make the bar yours
 

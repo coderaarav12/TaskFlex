@@ -13,9 +13,10 @@ Changes made by TaskFlex contributors on 30 December 2026
 This modified version integrates the TaskFlex settings window and widget
 adapters, adds a welcome guide, AI usage views, optional Lively Wallpaper
 controls and hardware readings, changes the Start menu, bar layout,
-shortcuts and motion, and omits the file manager, task manager and
-automatic updater. The GPLv3 grant applies to this version
-as a whole, including the original TaskFlex work incorporated in it.
+shortcuts and motion, restores signed automatic updates from GitHub,
+and omits the file manager and task manager. The GPLv3 grant applies
+to this version as a whole, including the original TaskFlex work
+incorporated in it.
 
 Project credits
 
