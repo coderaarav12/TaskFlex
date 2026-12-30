@@ -1,75 +1,39 @@
-<p align="center"><img src="images/taskflex.png" alt="TaskFlex logo" width="88"></p>
+<p align="center"><img src="images/taskflex.png" alt="TaskFlex logo" width="80"></p>
 
 <h1 align="center">TaskFlex</h1>
 
-<p align="center">A customizable taskbar for Windows 11 that puts your apps, live widgets and quick controls in one place.</p>
+<p align="center">A floating taskbar for Windows 11 with a new Start menu, stackable widgets and a place for your open apps.</p>
 
-<p align="center"><a href="https://taskflex.pages.dev/">TaskFlex website</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/latest">Download for Windows</a> · <a href="https://coderaarav12.github.io/TaskFlex/">GitHub Pages mirror</a> · <a href="#getting-started">Getting started</a> · <a href="#license-for-taskflex-101">License</a></p>
+<p align="center"><a href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.0/TaskFlexSetup-1.1.0.exe"><strong>Download 1.1.0 for Windows x64</strong></a> · <a href="https://taskflex.pages.dev/">Interactive tour</a> · <a href="SCREENSHOTS.md">24 screenshots</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/tag/v1.1.0">Release notes</a></p>
 
-[![TaskFlex 1.1.0 with a floating bar and a sample token chart](images/preview/social.png)](https://taskflex.pages.dev/)
-
-## TaskFlex 1.1.0 · Latest build
-
-[Try the interactive desktop](https://taskflex.pages.dev/) or [open the Settings gallery](https://taskflex.pages.dev/#screenshots). Switch wallpapers below the widget, open Start, explore Focus or compare sample accounts under **Plan limits**. The tour runs in your browser and leaves Windows untouched.
-
-The latest build adds [live wallpaper controls](https://taskflex.pages.dev/#wallpapers) for Lively Wallpaper, a first-run guide and a new Setup window. **1.0.1 is the current public download.** The installer and update instructions below apply to 1.0.1.
-
-## What you can do in 1.0.1
-
-- **Dock or float.** Reserve space along the top or bottom of your screen, or float the bar over your desktop with optional auto-hide.
-- **Stack widgets.** Drag one widget onto another to rotate them vertically in a single slot. Hover to pause.
-- **Switch windows.** Hover over an app for window previews, pin frequent apps and launch a new instance when the app supports it.
-- **Watch live data.** Keep an eye on battery, memory, network traffic and media. Some widgets require a connected service or a supported device.
-- **Compare account limits.** The ChatGPT Usage widget shows remaining Codex limits and reset times for multiple signed-in accounts. Choose a compact summary or an account strip.
-- **Set the finish.** Choose a light or dark theme and adjust the taskbar material and transparency separately from flyouts.
-
-## Screenshots of 1.0.1
-
-Select an image below to see it at full size. These captures use a demonstration layout. The accounts and media are examples.
-
-![Floating TaskFlex taskbar with app shortcuts, sample account meters and live widgets](images/taskbar.png)
-
-| Appearance | Widget library |
-| --- | --- |
-| [![Taskbar finishes and sliders](images/appearance.png)](images/appearance.png) | [![Battery widget search](images/library.png)](images/library.png) |
-| **Stack layout** | **Taskbar position** |
-| [![Widget stacks on both sides of the taskbar](images/layout.png)](images/layout.png) | [![Taskbar placement settings](images/placement.png)](images/placement.png) |
-
-[Start menu](images/start.png) · [Quick controls](images/quick.png) · [Media](images/media.png) · [Account limits](images/accounts.png) · [Processor](images/cpu.png)
+[![TaskFlex 1.1.0 with a floating taskbar and the AI usage widget](images/preview/social.png)](https://taskflex.pages.dev/)
 
 ## Getting started
 
-TaskFlex targets Windows 11 on x64 PCs. Download the `TaskFlexSetup-<version>.exe` file from the [latest release](https://github.com/coderaarav12/TaskFlex/releases/latest). The matching `.sig` file is used by the in-app updater.
+**Upgrading from 1.0.1?** The installer keeps your old settings and account files on disk. Version 1.1.0 opens with a fresh profile. Choose your layout again and reconnect your accounts.
 
-![TaskFlex setup](images/setup.png)
+1. Quit TaskFlex if it’s running. Download and run **TaskFlexSetup-1.1.0.exe**. The companion `.sig` file is used by the 1.0.1 updater.
+2. Choose **Install TaskFlex**, open the app and follow the welcome guide. Replay it from **Settings → About TaskFlex**.
+3. Right-click the bar to open Settings. Adjust your layout, icon size, glass finish and keyboard shortcuts. Click the greeting for Focus and background apps.
 
-Run TaskFlex Setup and select **Install TaskFlex**. Open the app from the final screen or the Windows Start menu.
+Choose **Quit** on the bar to restore the Windows taskbar. To try TaskFlex alongside the Windows taskbar, launch it with `--try`. Turn off **Start with Windows** under **Startup and alerts** to disable automatic startup. Visit [Releases](https://github.com/coderaarav12/TaskFlex/releases) for updates. This version does not check automatically.
 
-| To do this | Go here |
+## Make the bar yours
+
+| Feature | What to try |
 | --- | --- |
-| Open settings | Right-click empty space on the taskbar |
-| Add or remove widgets | **Widget library** |
-| Rearrange a stack | **Layout** |
-| Change size or placement | **Taskbar** |
-| Manage connected services | **Accounts** |
-| Start at sign-in | **Startup and alerts** |
+| Start and apps | Open Start above the bar. Keep running apps visible and find other pins in **More apps**. |
+| Widgets | Pin Focus, CPU, memory or weather. Rearrange or stack widgets in Layout. Hardware readings depend on device and driver support. |
+| Glass | Choose a finish and adjust the tint and transparency of the bar and panels separately. |
+| AI usage | View local activity for today and the past week. Switch connected Codex accounts in **Plan limits** to see reported windows and reset times. |
+| Live wallpapers | Install [Lively Wallpaper](https://github.com/lively-community/lively/releases/latest) separately. Choose a video and monitor in **Settings → Live wallpapers**. Pause and resume affect all displays. |
 
-To go back to the Windows taskbar, choose **Startup and alerts → Quit TaskFlex**. To remove TaskFlex, quit it first and then select **Windows Settings → Apps → Installed apps → TaskFlex → Uninstall**.
+![TaskFlex Settings showing appearance controls](images/preview/glass.png)
 
-## Updates
+## Privacy and support
 
-Open **About TaskFlex** to check for updates. When automatic checks are enabled, TaskFlex checks this repository’s public releases once a day. Select **Install and restart** to have TaskFlex download the update, verify its signature and reopen after installation. You can turn off automatic checks on the same page.
+The usage widget reads local Codex, Claude Code and Pi session logs. Totals reflect recorded activity on this PC and can differ from provider billing. Optional online features contact their providers. Keep account details, calendar URLs, logs and personal files out of [public bug reports](https://github.com/coderaarav12/TaskFlex/issues). Include your Windows build, TaskFlex version, display scale and steps to reproduce the issue.
 
-![About TaskFlex showing update controls and license information](images/about.png)
+## License and credits
 
-## Privacy
-
-Settings are saved locally. Account and widget integrations depend on the providers you choose. Online widgets contact their providers, and update checks contact GitHub. Disconnect private accounts before sharing your Windows profile. Keep account emails, tokens, personal files and unredacted screenshots out of public issues.
-
-## License for TaskFlex 1.0.1
-
-Copyright © 2026 TaskFlex contributors. All rights reserved.
-
-TaskFlex is proprietary software licensed for personal, noncommercial use. See the [license terms](LICENSE.txt) for limits on copying, modification and redistribution. Separate terms apply to [third-party components](THIRD-PARTY-NOTICES.txt) and the [bundled Python runtime and dependencies](RUNTIME-LICENSES.txt). Product names and trademarks belong to their respective owners.
-
-The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt) under the SIL Open Font License.
+See the [license](notices/GPL-3.0.txt) and [credits and third-party notices](notices/TaskFlex-1.1.0.txt) included with TaskFlex 1.1.0. The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt). Screenshots use sample data.
