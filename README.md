@@ -42,6 +42,8 @@ Open **Settings → About TaskFlex** to see your version and last check, turn au
 
 ## Privacy and support
 
+Read the [TaskFlex privacy policy](https://taskflex.pages.dev/privacy/) for details on local storage, online services and how to delete your data. For private requests, email [admin@edutechsrm.in](mailto:admin@edutechsrm.in).
+
 The usage widget reads local Codex, Claude Code and Pi session logs. Totals reflect recorded activity on this PC and can differ from provider billing. Optional online features contact their providers. Keep account details, calendar URLs, logs and personal files out of [public bug reports](https://github.com/coderaarav12/TaskFlex/issues). Include your Windows build, TaskFlex version, display scale and steps to reproduce the issue.
 
 ## License and credits
