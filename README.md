@@ -64,6 +64,8 @@ The usage widget reads local Codex, Claude Code and Pi session logs. Totals refl
 
 ## License and credits
 
-TaskFlex 1.1.1 is licensed under the [GNU General Public License, version 3 only](LICENSE.txt). See [credits and modification history](app/NOTICE.txt) and [third-party notices](notices/TaskFlex-1.1.1.txt) for component licenses. The [terms for 1.0.1](notices/TaskFlex-1.0.1-license.txt) remain available for that release.
+TaskFlex 1.1.1 is licensed under the [GNU General Public License, version 3 only](LICENSE.txt). See [credits and modification history](app/NOTICE.txt) and [third-party notices](notices/TaskFlex-1.1.1.txt) for component licenses.
+
+For earlier releases, see the [1.1.0 notices](notices/TaskFlex-1.1.0.txt) or the 1.0.1 [license](notices/TaskFlex-1.0.1-license.txt), [runtime licenses](notices/TaskFlex-1.0.1-runtime-licenses.txt) and [third-party notices](notices/TaskFlex-1.0.1-third-party-notices.txt).
 
 The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt). Screenshots show 1.1.0 with sample data.
