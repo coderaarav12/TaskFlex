@@ -1,0 +1,31 @@
+[package]
+name = "taskflex-shell"
+description = "TaskFlex taskbar, Start menu and widgets for Windows 11"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "TaskFlex"
+path = "src/main.rs"
+
+[features]
+verify-ui = []
+
+[dependencies]
+taskflex-core.workspace = true
+taskflex-motion.workspace = true
+taskflex-compose.workspace = true
+taskflex-platform.workspace = true
+serde_json.workspace = true
+windows.workspace = true
+windows-core.workspace = true
+windows-numerics.workspace = true
+
+[build-dependencies]
+winresource = "0.1"
+
+[lints]
+workspace = true

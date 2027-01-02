@@ -1,0 +1,14 @@
+System|Top CPU|Top RAM|Tray|Language|Temperature|CPU|RAM|Network|Battery|Battery Ring|Battery Core|Battery Dots|Battery Gauge|Quick Toggles|Brightness|Theme Toggle|Do Not Disturb|Notifications|Show Desktop|Keyboard|Month Progress|Day Progress|Year Progress
+Productivity|Day Timeline|Screen Time|Pomodoro|Timer|Stopwatch|Todos|Notes|Calendar|WhatsApp|Currency
+Apps & Files|Apps|Recently Opened|Recycle Bin|Search|Commands|Storage|Screenshot Capture
+Media & Audio|Now Playing|Audio Output|Microphone|Now Playing (compact)|Now Playing Mini|Now Playing Bar
+Weather|Weather|Weather Details|Today & Forecast|Weather Status|Hourly|Sunrise & Sunset
+Clocks|Clock|Flip Clock|World Clocks|7 Days|World Time|Today|Date|Day Number|Analog Minimal|Segment Clock|Clock & Weather
+Stocks|Stock Chart|Stock Watchlist|Crypto
+AI|AI Limits|Claude Usage|Pi Usage|Claude Plan Usage|ChatGPT Usage|Gemini Usage|Grok Usage|DeepSeek Balance|GLM Usage|OpenCode Usage|OpenCode Plan Usage|Cursor Usage
+Finance|Total Revenue|Polar|Polar Chart|Stripe|Stripe Chart|Dodo Payments|Dodo Chart|Shopify|Shopify Chart|Lemon Squeezy|Lemon Squeezy Chart|Paddle|Paddle Chart|Gumroad|Gumroad Chart
+Analytics|Search Console|DataFast Chart|Plausible|Dub
+Developer|Resend|Linear|Supabase
+Online & Mail|Wallpaper Gallery|Gmail|GitHub Activity|GitHub|GitHub Overview|LeetCode Stats
+Social|X Profile|TikTok|YouTube|Instagram
+Hardware|CPU Temperature|GPU|GPU Temperature|GPU Memory|GPU Power|Fan Speed

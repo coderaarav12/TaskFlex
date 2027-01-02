@@ -1,0 +1,134 @@
+{
+  "Currency": [
+    "Pair, e.g. USD/INR",
+    "Amount"
+  ],
+  "Stock Chart": [
+    "Ticker"
+  ],
+  "Stock Watchlist": [
+    "Up to three tickers, comma separated"
+  ],
+  "Crypto": [
+    "Binance pair"
+  ],
+  "Claude Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "Pi Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "Claude Plan Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "ChatGPT Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "Gemini Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "Grok Usage": [
+    "xAI team ID or HTTPS usage feed",
+    "*Management key or feed token"
+  ],
+  "DeepSeek Balance": [
+    "*Read-only token or API key"
+  ],
+  "GLM Usage": [
+    "*Z.ai coding plan API key"
+  ],
+  "OpenCode Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "OpenCode Plan Usage": [
+    "*HTTPS usage feed",
+    "*Optional bearer token"
+  ],
+  "Cursor Usage": [
+    "*Cursor team API key",
+    "Member email"
+  ],
+  "Polar": [
+    "*Read-only token or API key"
+  ],
+  "Stripe": [
+    "*Read-only token or API key"
+  ],
+  "Dodo Payments": [
+    "*Read-only token or API key"
+  ],
+  "Shopify": [
+    "*Admin API token",
+    "Shop subdomain"
+  ],
+  "Lemon Squeezy": [
+    "*Read-only token or API key"
+  ],
+  "Paddle": [
+    "*Read-only token or API key"
+  ],
+  "Gumroad": [
+    "*Read-only token or API key"
+  ],
+  "Search Console": [
+    "Verified property",
+    "*OAuth access token"
+  ],
+  "DataFast Chart": [
+    "*Read-only token or API key"
+  ],
+  "Plausible": [
+    "Site domain",
+    "*API key"
+  ],
+  "Dub": [
+    "*Read-only token or API key"
+  ],
+  "Resend": [
+    "*Read-only token or API key"
+  ],
+  "Linear": [
+    "*Read-only token or API key"
+  ],
+  "Supabase": [
+    "Project reference",
+    "*Management token"
+  ],
+  "Gmail": [
+    "*Read-only token or API key"
+  ],
+  "GitHub Activity": [
+    "GitHub username",
+    "*Optional GitHub token"
+  ],
+  "GitHub": [
+    "*Read-only token or API key"
+  ],
+  "GitHub Overview": [
+    "GitHub username",
+    "*Optional GitHub token"
+  ],
+  "LeetCode Stats": [
+    "Username"
+  ],
+  "X Profile": [
+    "Username",
+    "*Bearer token"
+  ],
+  "TikTok": [
+    "*Read-only token or API key"
+  ],
+  "YouTube": [
+    "Channel ID",
+    "*API key"
+  ],
+  "Instagram": [
+    "*Read-only token or API key"
+  ]
+}

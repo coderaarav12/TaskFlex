@@ -1,0 +1,20 @@
+TaskFlex personal use license
+Copyright © 2026 TaskFlex contributors. All rights reserved.
+
+1. Permission to use
+The TaskFlex copyright holders grant you a limited, nonexclusive, nontransferable license to install and run an authorized copy of TaskFlex on Windows devices you own or control for personal, noncommercial use. You may keep a backup for recovery. You retain ownership of your personal data.
+
+2. Restrictions
+Unless you have prior written permission from the relevant rights holders, you may not copy TaskFlex beyond the installation and backup copies authorized above, publish it, redistribute it, repackage it, sell it, rent it, sublicense it, modify it or distribute derivative versions. Do not remove attribution or ownership notices or present TaskFlex as your own work. No rights in the TaskFlex name or logo are granted for branding another product.
+
+3. Your rights and third-party components
+These terms apply only to original TaskFlex material. They do not restrict rights that applicable law protects, including permitted backup, study or interoperability. Third-party software, marks, content and services remain subject to their own terms. You may replace or modify LGPL libraries and reverse engineer the combined work to debug modifications to those libraries. See Third-party notices for details.
+
+4. Updates and services
+Updates are covered by these terms unless accompanied by new terms. You can disable automatic update checks in Settings. Installing an update requires your action. Connected services may change or stop working. You are responsible for your use of those services and any credentials you provide.
+
+5. Warranty and liability
+To the extent permitted by law, TaskFlex is provided as is, without warranties of merchantability, fitness for a particular purpose or uninterrupted operation. To that same extent, the contributors are not liable for indirect or consequential damage or loss of data arising from use of the software. These terms do not exclude mandatory consumer rights or liability that cannot lawfully be excluded.
+
+6. Termination
+You may end this license at any time by removing your copies. If you materially breach these terms, your permission to use TaskFlex ends. Stop using it and remove the copies you control, subject to any rights you retain by law or under separate third-party licenses.

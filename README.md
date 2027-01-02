@@ -4,7 +4,7 @@
 
 <p align="center">A floating taskbar for Windows 11 with a new Start menu, stackable widgets and a place for your open apps.</p>
 
-<p align="center"><a href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.1/TaskFlexSetup-1.1.1.exe"><strong>Download 1.1.1 for Windows x64</strong></a> · <a href="https://taskflex.pages.dev/">Interactive tour</a> · <a href="SCREENSHOTS.md">24 screenshots</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/tag/v1.1.1">Release notes</a></p>
+<p align="center"><a href="https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.1/TaskFlexSetup-1.1.1.exe"><strong>Download 1.1.1 for Windows x64</strong></a> · <a href="https://taskflex.pages.dev/">Interactive tour</a> · <a href="SCREENSHOTS.md">24 screenshots</a> · <a href="https://github.com/coderaarav12/TaskFlex/releases/tag/v1.1.1">Release notes</a> · <a href="#source-code">Source code</a></p>
 
 [![TaskFlex 1.1.0 with a floating taskbar and the AI usage widget](images/preview/social.png)](https://taskflex.pages.dev/)
 
@@ -40,6 +40,22 @@ Open **Settings → About TaskFlex** to see your version and last check, turn au
 
 ![TaskFlex Settings showing appearance controls](images/preview/glass.png)
 
+## Source code
+
+TaskFlex is independently maintained. The [app directory](app/) contains the [Rust desktop shell](app/crates/), [WPF Settings](app/settings/), [Python widgets](app/widgets/) and [Windows installer](app/installer/).
+
+**[Download the 1.1.1 source ZIP](https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.1/TaskFlex-1.1.1-source.zip)** · [SHA-256 checksum](https://github.com/coderaarav12/TaskFlex/releases/download/v1.1.1/TaskFlex-1.1.1-source.zip.sha256) · [Build and test](app/README.md#build-and-verify) · [Contribute](app/CONTRIBUTING.md)
+
+To build from a checkout, install the [Windows prerequisites](app/README.md#build-and-verify) and run these commands in PowerShell 7.
+
+```powershell
+git clone https://github.com/coderaarav12/TaskFlex.git
+Set-Location TaskFlex\app
+.\build.ps1
+```
+
+The build writes to `app\out`. Run `.\out\TaskFlex.exe --try` to preview it alongside the Windows taskbar.
+
 ## Privacy and support
 
 Read the [TaskFlex privacy policy](https://taskflex.pages.dev/privacy/) for details on local storage, online services and how to delete your data. For private requests, email [admin@edutechsrm.in](mailto:admin@edutechsrm.in).
@@ -48,4 +64,6 @@ The usage widget reads local Codex, Claude Code and Pi session logs. Totals refl
 
 ## License and credits
 
-See the [license](notices/GPL-3.0.txt) and [credits and third-party notices](notices/TaskFlex-1.1.1.txt) included with TaskFlex 1.1.1. The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt). Screenshots show 1.1.0 with sample data.
+TaskFlex 1.1.1 is licensed under the [GNU General Public License, version 3 only](LICENSE.txt). See [credits and modification history](app/NOTICE.txt) and [third-party notices](notices/TaskFlex-1.1.1.txt) for component licenses. The [terms for 1.0.1](notices/TaskFlex-1.0.1-license.txt) remain available for that release.
+
+The website uses [Inter](fonts/inter-license.txt) and [Instrument Serif](fonts/instrument-serif-license.txt). Screenshots show 1.1.0 with sample data.

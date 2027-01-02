@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+widgets/packages/** -text linguist-vendored
+*.pyd binary
+licenses/** linguist-documentation

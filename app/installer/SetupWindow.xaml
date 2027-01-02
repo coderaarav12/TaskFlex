@@ -1,0 +1,175 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TaskFlex Setup" Width="712" Height="608" WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize" Background="#18191E" Foreground="#FAFAFC"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="15"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent" Margin="0,5">
+              <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical" Focusable="False">
+                <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Focusable="False" Opacity="0"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Focusable="False" Opacity="0"/></Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb Focusable="False">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Grid Background="Transparent"><Border x:Name="Rail" Width="4" CornerRadius="3" Background="#9C9DA7"/></Grid>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Rail" Property="Width" Value="6"/></Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#C2B4FF"/>
+      <Setter Property="Foreground" Value="#101821"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="25,10"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="6"
+                    BorderBrush="Transparent" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".88"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".72"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="White"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".48"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#C6B9FF"/>
+      <Setter Property="Padding" Value="2,6"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+  </Window.Resources>
+  <Grid Background="#18191E">
+    <Grid x:Name="Welcome">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="270"/>
+        <RowDefinition/>
+        <RowDefinition Height="80"/>
+      </Grid.RowDefinitions>
+      <Grid ClipToBounds="True">
+        <Grid.Background>
+          <RadialGradientBrush Center="0.79,0.21" RadiusX="0.75" RadiusY="1.25" GradientOrigin="0.79,0.21">
+            <GradientStop Color="#846ADC"/><GradientStop Offset=".45" Color="#473492"/><GradientStop Offset="1" Color="#101025"/>
+          </RadialGradientBrush>
+        </Grid.Background>
+        <Viewbox Stretch="Fill" IsHitTestVisible="False">
+          <Canvas Width="706" Height="270">
+            <Path Data="M 130,282 C 468,214 291,98 550,79 Q 664,63 727,-55 L 727,277 Z">
+              <Path.Fill><LinearGradientBrush StartPoint=".3,1" EndPoint="1,.15"><GradientStop Color="#262467"/><GradientStop Color="#6E65D8" Offset=".63"/><GradientStop Color="#C8A2FE" Offset=".89"/><GradientStop Color="#6669F5" Offset="1"/></LinearGradientBrush></Path.Fill>
+            </Path>
+            <Path Data="M 0,238 C 335,264 370,91 568,111 Q 687,122 734,4 L 734,276 H 0 Z">
+              <Path.Fill><LinearGradientBrush StartPoint=".1,.9" EndPoint=".72,0"><GradientStop Color="#242351"/><GradientStop Color="#302B75" Offset=".68"/><GradientStop Color="#8386FF" Offset="1"/></LinearGradientBrush></Path.Fill>
+            </Path>
+            <Path Data="M -1,210 C 310,270 483,104 721,154 L 721,288 H -1 Z">
+              <Path.Fill><LinearGradientBrush StartPoint=".75,1" EndPoint=".62,.1"><GradientStop Color="#14162D"/><GradientStop Color="#5945CB" Offset=".77"/><GradientStop Color="#BE99FA" Offset=".98"/></LinearGradientBrush></Path.Fill>
+            </Path>
+            <Path Data="M 0,208 Q 294,268 730,165 L 730,276 H 0 Z">
+              <Path.Fill><LinearGradientBrush StartPoint="0,1" EndPoint="1,.12"><GradientStop Color="#1A1F45"/><GradientStop Color="#4747A8" Offset=".68"/><GradientStop Color="#9996FF" Offset="1"/></LinearGradientBrush></Path.Fill>
+            </Path>
+          </Canvas>
+        </Viewbox>
+        <Grid Margin="32,0,32,50">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="304"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+              <Image x:Name="Logo" Height="28" Width="28" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <TextBlock Text="TaskFlex" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="18" Margin="9,0,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="FeatureTitle" FontWeight="SemiBold" FontSize="25" Margin="0,14,0,4"/>
+            <TextBlock x:Name="FeatureText" TextWrapping="Wrap" Foreground="#E6E4FF" LineHeight="20" Height="43"/>
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+              <Button x:Name="PrevSlide" Background="#25FFFFFF" Foreground="White" AutomationProperties.Name="Previous screenshot" Width="34" Height="32" Padding="0">
+                <Path Data="M 6,0 L 1,5 L 6,10" Stroke="White" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+              </Button>
+              <TextBlock x:Name="FeatureIndex" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="14,0" Foreground="#E3DEFF"/>
+              <Button x:Name="NextSlide" Background="#25FFFFFF" Foreground="White" AutomationProperties.Name="Next screenshot" Width="34" Height="32" Padding="0">
+                <Path Data="M 1,0 L 6,5 L 1,10" Stroke="White" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+          <Image Grid.Column="1" x:Name="FeatureShot" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+        <Image x:Name="TaskbarShot" VerticalAlignment="Bottom" Margin="23,0,23,4" IsHitTestVisible="False" AutomationProperties.Name="TaskFlex floating taskbar" RenderOptions.BitmapScalingMode="HighQuality">
+          <Image.OpacityMask>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Color="Transparent"/><GradientStop Offset=".009" Color="White"/>
+              <GradientStop Offset=".991" Color="White"/><GradientStop Offset="1" Color="Transparent"/>
+            </LinearGradientBrush>
+          </Image.OpacityMask>
+        </Image>
+      </Grid>
+      <StackPanel Grid.Row="1" Margin="32,23,32,0">
+        <TextBlock x:Name="Heading" Text="Install TaskFlex" FontSize="27" FontWeight="SemiBold"/>
+        <TextBlock x:Name="Summary" Margin="0,5,0,0" Foreground="#D1D3DC" TextWrapping="Wrap"
+                   Text="Choose a floating or docked taskbar with Start, widgets and quick controls. If you’re upgrading, your old files stay on disk and TaskFlex opens with a new profile."/>
+        <TextBlock x:Name="Location" FontSize="12" Margin="0,15,0,0" Foreground="#BCC0CE" TextWrapping="Wrap"/>
+        <StackPanel x:Name="Terms">
+          <TextBlock Margin="0,14,0,0" FontSize="13" Foreground="#D1D3DC" Text="Review the license and credits for this version."/>
+          <StackPanel Orientation="Horizontal" Margin="-3,0,0,0">
+            <Button x:Name="License" Style="{StaticResource Link}" Content="TaskFlex license"/>
+            <Button x:Name="Notices" Style="{StaticResource Link}" Content="Credits and third-party notices" Margin="14,0,0,0"/>
+          </StackPanel>
+        </StackPanel>
+        <ProgressBar x:Name="Progress" Visibility="Collapsed" IsIndeterminate="True" Margin="0,23,0,0" Height="5" AutomationProperties.Name="Installing TaskFlex">
+          <ProgressBar.Template>
+            <ControlTemplate TargetType="ProgressBar">
+              <Grid ClipToBounds="True">
+                <Border CornerRadius="2" Background="#393C48"/>
+                <Border x:Name="Segment" CornerRadius="2" Width="170" HorizontalAlignment="Left" Background="#C2B4FF">
+                  <Border.RenderTransform><TranslateTransform X="0"/></Border.RenderTransform>
+                </Border>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsIndeterminate" Value="True">
+                  <Trigger.EnterActions>
+                    <BeginStoryboard>
+                      <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                        <DoubleAnimation Storyboard.TargetName="Segment" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="0" To="404" Duration="0:0:1.1" AccelerationRatio=".4" DecelerationRatio=".4"/>
+                      </Storyboard>
+                    </BeginStoryboard>
+                  </Trigger.EnterActions>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </ProgressBar.Template>
+        </ProgressBar>
+      </StackPanel>
+      <Border Grid.Row="2" Background="#202127" BorderBrush="#34353C" BorderThickness="0,1,0,0" Padding="32,0">
+        <DockPanel LastChildFill="False" VerticalAlignment="Center">
+          <TextBlock x:Name="Version" VerticalAlignment="Center" FontSize="12" Foreground="#BCC0CE"/>
+          <Button DockPanel.Dock="Right" x:Name="Action" IsDefault="True" Content="Install TaskFlex"/>
+          <Button DockPanel.Dock="Right" x:Name="Cancel" Background="#393B45" Foreground="White" Margin="0,0,10,0" Content="Cancel"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+    <DockPanel x:Name="Document" Visibility="Collapsed" Margin="26">
+      <TextBlock DockPanel.Dock="Top" x:Name="DocumentTitle" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,15"/>
+      <Button DockPanel.Dock="Bottom" x:Name="Back" HorizontalAlignment="Right" Content="Back" Margin="0,18,0,0"/>
+      <TextBox x:Name="DocumentText" Background="#24252B" Foreground="#F0F1FA" Padding="14" BorderThickness="0"
+               IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14"/>
+    </DockPanel>
+  </Grid>
+</Window>
